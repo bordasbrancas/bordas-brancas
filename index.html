@@ -12,6 +12,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Permanent+Marker&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Supabase JS Client v2 (para mural compartilhado em tempo real) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <script>
     tailwind.config = {
@@ -75,6 +77,14 @@
       youtubeFeaturedVideoId: "jevu9MyNR8w", // <-- Cole o ID do vídeo mais recente (11 caracteres após v=)
       instagramUrl: "https://instagram.com", // <-- Cole o @Instagram do time
       discordInviteUrl: "https://discord.com", // <-- Cole o link do Discord do time
+
+      // Integração Supabase (Mural Compartilhado entre todos os visitantes)
+      // Preencha com os dados do seu projeto gratuito em supabase.com (Settings > API)
+      supabase: {
+        url: "COLE_SUA_SUPABASE_URL_AQUI", // Ex: https://xyzcompany.supabase.co
+        anonKey: "COLE_SUA_SUPABASE_ANON_KEY_AQUI", // Chave pública anon/publishable
+        teamSecretCode: "BB2026" // <-- Código secreto só para integrantes usarem o selo oficial do time
+      },
 
       // Configurações da Aba Apoiar (Edite com os dados reais do time)
       support: {
@@ -553,10 +563,16 @@
               </div>
 
               <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-                <label class="inline-flex items-center gap-2 text-xs text-zinc-400 cursor-pointer select-none">
-                  <input type="checkbox" id="post-as-team" class="w-4 h-4 accent-white bg-black border-white" />
-                  <span>Postar como <strong>Membro Bordas Brancas</strong> (selo oficial)</span>
-                </label>
+                <div class="flex flex-wrap items-center gap-2">
+                  <label class="inline-flex items-center gap-2 text-xs text-zinc-400 cursor-pointer select-none">
+                    <input type="checkbox" id="post-as-team" onchange="toggleTeamCodeInput('post-team-code-wrap', this.checked)" class="w-4 h-4 accent-white bg-black border-white" />
+                    <span>Postar como <strong>Membro Bordas Brancas</strong></span>
+                  </label>
+                  <div id="post-team-code-wrap" class="hidden">
+                    <input type="password" id="post-team-code" placeholder="Código do time"
+                           class="w-32 px-2.5 py-1 bg-black border border-white text-xs text-white focus:outline-none" />
+                  </div>
+                </div>
 
                 <button type="submit"
                         class="px-6 py-2.5 bg-white hover:bg-zinc-200 text-black font-display font-bold text-xs uppercase tracking-wider border-2 border-white shadow-white-hard-sm transition-all">
@@ -582,7 +598,12 @@
                 Regras
               </button>
             </div>
-            <span id="posts-count" class="text-xs font-display font-bold uppercase text-zinc-400"></span>
+            <div class="flex items-center gap-3">
+              <span id="db-sync-badge" class="text-[10px] font-display font-bold uppercase px-2 py-0.5 bg-zinc-900 border border-zinc-700 text-zinc-400">
+                Modo Local
+              </span>
+              <span id="posts-count" class="text-xs font-display font-bold uppercase text-zinc-400"></span>
+            </div>
           </div>
 
           <!-- Lista de Tópicos -->
@@ -1027,14 +1048,38 @@
     ];
 
     let communityPosts = JSON.parse(localStorage.getItem('bordas_brancas_posts')) || DEFAULT_POSTS;
+    let likedPostIds = JSON.parse(localStorage.getItem('bordas_brancas_likes')) || [];
+    let supabaseClient = null;
     let activeVideoFilter = 'todos';
     let activeArticleFilter = 'todos';
     let activeCommunityFilter = 'todos';
 
+    // Inicializa cliente Supabase se URL e Anon Key estiverem preenchidas
+    function initSupabase() {
+      const cfg = TEAM_CONFIG.supabase;
+      if (
+        window.supabase &&
+        cfg &&
+        cfg.url &&
+        cfg.anonKey &&
+        cfg.url.startsWith('http') &&
+        !cfg.url.includes('COLE_SUA_')
+      ) {
+        supabaseClient = window.supabase.createClient(cfg.url, cfg.anonKey);
+        const badge = document.getElementById('db-sync-badge');
+        if (badge) {
+          badge.textContent = 'Online • Tempo Real';
+          badge.className = 'text-[10px] font-display font-bold uppercase px-2 py-0.5 bg-white text-black';
+        }
+      }
+    }
+
     // =====================================================================
     // INICIALIZAÇÃO
     // =====================================================================
-    document.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener('DOMContentLoaded', async () => {
+      initSupabase();
+
       // Conectar links do TEAM_CONFIG
       ['header-yt-btn', 'section-yt-btn', 'sidebar-yt-btn', 'footer-yt-link'].forEach(id => {
         const el = document.getElementById(id);
@@ -1064,7 +1109,7 @@
       renderRoster();
       renderVideos();
       renderArticles();
-      renderCommunityPosts();
+      await loadCommunityPosts();
       renderPartnerTier();
       setupEventListeners();
     });
@@ -1115,17 +1160,27 @@
       });
 
       // Envio de Novo Post na Comunidade
-      document.getElementById('new-post-form').addEventListener('submit', (e) => {
+      document.getElementById('new-post-form').addEventListener('submit', async (e) => {
         e.preventDefault();
         const author = document.getElementById('post-author').value.trim();
         const category = document.getElementById('post-category').value;
         const title = document.getElementById('post-title').value.trim();
         const content = document.getElementById('post-content').value.trim();
-        const isTeamMember = document.getElementById('post-as-team').checked;
+        const wantsTeamBadge = document.getElementById('post-as-team').checked;
+        const teamCodeInput = document.getElementById('post-team-code').value.trim();
 
         if (!author || !title || !content) return;
 
-        communityPosts.unshift({
+        let isTeamMember = false;
+        if (wantsTeamBadge) {
+          if (teamCodeInput !== TEAM_CONFIG.supabase.teamSecretCode) {
+            showToast('Código do time incorreto! Desmarque a opção ou digite o código.');
+            return;
+          }
+          isTeamMember = true;
+        }
+
+        const newPost = {
           id: Date.now(),
           author,
           isTeamMember,
@@ -1133,15 +1188,47 @@
           title,
           content,
           likes: 1,
-          liked: true,
-          timestamp: 'Agora mesmo',
+          timestamp: formatCurrentTimestamp(),
           comments: []
-        });
+        };
 
-        savePosts();
-        renderCommunityPosts();
+        if (supabaseClient) {
+          const { data, error } = await supabaseClient
+            .from('bb_posts')
+            .insert([{
+              author: newPost.author,
+              is_team_member: newPost.isTeamMember,
+              category: newPost.category,
+              title: newPost.title,
+              content: newPost.content,
+              likes: 1,
+              comments: []
+            }])
+            .select()
+            .single();
+
+          if (error) {
+            console.error('Erro ao salvar no Supabase:', error);
+            showToast('Erro ao enviar para o banco online. Tente novamente.');
+            return;
+          }
+
+          if (data) {
+            likedPostIds.push(data.id);
+            localStorage.setItem('bordas_brancas_likes', JSON.stringify(likedPostIds));
+          }
+          await loadCommunityPosts();
+        } else {
+          likedPostIds.push(newPost.id);
+          localStorage.setItem('bordas_brancas_likes', JSON.stringify(likedPostIds));
+          communityPosts.unshift(newPost);
+          savePosts();
+          renderCommunityPosts();
+        }
+
         e.target.reset();
-        showToast('Mensagem enviada para o mural do time!');
+        document.getElementById('post-team-code-wrap').classList.add('hidden');
+        showToast('Mensagem publicada para toda a comunidade!');
       });
     }
 
@@ -1160,7 +1247,7 @@
                 ${member.nick.substring(0, 2).toUpperCase()}
               </div>
               <span class="font-display font-bold text-xs text-zinc-500 uppercase tracking-widest">
-                #0${index + 1}
+                #${String(index + 1).padStart(2, '0')}
               </span>
             </div>
 
@@ -1199,6 +1286,7 @@
     // =====================================================================
     function updateHeroThumbnail(videoId) {
       const thumbEl = document.getElementById('hero-thumb');
+      if (!thumbEl) return;
       if (videoId && videoId.length >= 8) {
         thumbEl.src = `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`;
         thumbEl.onerror = () => {
@@ -1209,6 +1297,7 @@
 
     function playHeroVideo() {
       const wrapper = document.getElementById('hero-video-wrapper');
+      if (!wrapper) return;
       const vid = TEAM_CONFIG.youtubeFeaturedVideoId;
       wrapper.innerHTML = `
         <iframe class="w-full h-full"
@@ -1222,6 +1311,7 @@
 
     function renderVideos() {
       const grid = document.getElementById('videos-grid');
+      if (!grid) return;
       const filtered = activeVideoFilter === 'todos'
         ? VIDEOS_DATA
         : VIDEOS_DATA.filter(v => v.category === activeVideoFilter);
@@ -1285,6 +1375,7 @@
     // =====================================================================
     function renderArticles() {
       const grid = document.getElementById('articles-grid');
+      if (!grid) return;
       const filtered = activeArticleFilter === 'todos'
         ? ARTICLES_DATA
         : ARTICLES_DATA.filter(a => a.tag === activeArticleFilter);
@@ -1338,8 +1429,63 @@
     }
 
     // =====================================================================
-    // INTERAÇÃO TIME X COMUNIDADE
+    // INTERAÇÃO TIME X COMUNIDADE (SUPABASE + FALLBACK LOCAL)
     // =====================================================================
+    function toggleTeamCodeInput(wrapperId, isChecked) {
+      const wrap = document.getElementById(wrapperId);
+      if (!wrap) return;
+      if (isChecked) {
+        wrap.classList.remove('hidden');
+      } else {
+        wrap.classList.add('hidden');
+      }
+    }
+
+    function formatCurrentTimestamp() {
+      const now = new Date();
+      return now.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) + ' às ' +
+             now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    async function loadCommunityPosts() {
+      if (!supabaseClient) {
+        renderCommunityPosts();
+        return;
+      }
+
+      const { data, error } = await supabaseClient
+        .from('bb_posts')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        console.error('Erro ao carregar posts do Supabase:', error);
+        renderCommunityPosts();
+        return;
+      }
+
+      if (data && data.length > 0) {
+        communityPosts = data.map(row => ({
+          id: row.id,
+          author: row.author,
+          isTeamMember: row.is_team_member,
+          category: row.category,
+          title: row.title,
+          content: row.content,
+          likes: row.likes || 0,
+          timestamp: row.created_at
+            ? new Date(row.created_at).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) + ' às ' +
+              new Date(row.created_at).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
+            : 'Recente',
+          comments: Array.isArray(row.comments) ? row.comments : []
+        }));
+      } else {
+        communityPosts = [];
+      }
+
+      renderCommunityPosts();
+    }
+
     function renderCommunityPosts() {
       const list = document.getElementById('community-posts-list');
       const filtered = activeCommunityFilter === 'todos'
@@ -1348,7 +1494,18 @@
 
       document.getElementById('posts-count').textContent = `${filtered.length} publicação(ões)`;
 
-      list.innerHTML = filtered.map(post => `
+      if (filtered.length === 0) {
+        list.innerHTML = `
+          <div class="bg-bb-surface border-2 border-dashed border-zinc-700 p-8 text-center text-zinc-400 text-sm">
+            Nenhuma mensagem nesta categoria ainda. Seja o primeiro a enviar um deck ou pergunta acima!
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = filtered.map(post => {
+        const isLiked = likedPostIds.includes(post.id);
+        return `
         <div class="bg-bb-surface ${post.isTeamMember ? 'bb-frame' : 'border-2 border-zinc-700'} p-5 sm:p-6 space-y-4">
           <!-- Cabeçalho -->
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -1382,7 +1539,7 @@
           <!-- Ações -->
           <div class="flex items-center gap-4 pt-2 border-t border-zinc-800 text-xs">
             <button onclick="toggleLike(${post.id})"
-                    class="inline-flex items-center gap-1.5 px-3 py-1.5 font-display font-bold uppercase ${post.liked ? 'bg-white text-black border border-white' : 'bg-black text-zinc-300 border border-zinc-700 hover:border-white'} transition-colors">
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 font-display font-bold uppercase ${isLiked ? 'bg-white text-black border border-white' : 'bg-black text-zinc-300 border border-zinc-700 hover:border-white'} transition-colors">
               <i class="fa-solid fa-thumbs-up"></i>
               <span>${post.likes}</span>
             </button>
@@ -1418,38 +1575,90 @@
                 Responder
               </button>
             </div>
-            <label class="inline-flex items-center gap-1.5 text-[11px] text-zinc-400 cursor-pointer select-none">
-              <input type="checkbox" name="commentAsTeam" class="accent-white" />
-              <span>Responder com selo <strong>TIME</strong></span>
-            </label>
+            <div class="flex flex-wrap items-center gap-2">
+              <label class="inline-flex items-center gap-1.5 text-[11px] text-zinc-400 cursor-pointer select-none">
+                <input type="checkbox" name="commentAsTeam" onchange="toggleTeamCodeInput('reply-code-${post.id}', this.checked)" class="accent-white" />
+                <span>Responder com selo <strong>TIME</strong></span>
+              </label>
+              <div id="reply-code-${post.id}" class="hidden">
+                <input type="password" name="replyTeamCode" placeholder="Código do time"
+                       class="w-28 px-2 py-0.5 bg-black border border-white text-[11px] text-white focus:outline-none" />
+              </div>
+            </div>
           </form>
         </div>
-      `).join('');
+      `;
+      }).join('');
     }
 
-    function toggleLike(postId) {
+    async function toggleLike(postId) {
       const post = communityPosts.find(p => p.id === postId);
       if (!post) return;
-      post.liked = !post.liked;
-      post.likes += post.liked ? 1 : -1;
-      savePosts();
+
+      const alreadyLiked = likedPostIds.includes(postId);
+      const newLikes = Math.max(0, post.likes + (alreadyLiked ? -1 : 1));
+
+      if (alreadyLiked) {
+        likedPostIds = likedPostIds.filter(id => id !== postId);
+      } else {
+        likedPostIds.push(postId);
+      }
+      localStorage.setItem('bordas_brancas_likes', JSON.stringify(likedPostIds));
+      post.likes = newLikes;
       renderCommunityPosts();
+
+      if (supabaseClient) {
+        await supabaseClient
+          .from('bb_posts')
+          .update({ likes: newLikes })
+          .eq('id', postId);
+      } else {
+        savePosts();
+      }
     }
 
-    function addComment(event, postId) {
+    async function addComment(event, postId) {
       event.preventDefault();
       const form = event.target;
       const author = form.commentAuthor.value.trim();
       const text = form.commentText.value.trim();
-      const isTeamMember = form.commentAsTeam.checked;
+      const wantsTeamBadge = form.commentAsTeam.checked;
+      const teamCode = form.replyTeamCode ? form.replyTeamCode.value.trim() : '';
+
       if (!author || !text) return;
+
+      let isTeamMember = false;
+      if (wantsTeamBadge) {
+        if (teamCode !== TEAM_CONFIG.supabase.teamSecretCode) {
+          showToast('Código do time incorreto!');
+          return;
+        }
+        isTeamMember = true;
+      }
 
       const post = communityPosts.find(p => p.id === postId);
       if (!post) return;
 
-      post.comments.push({ author, text, isTeamMember });
-      savePosts();
-      renderCommunityPosts();
+      const updatedComments = [...post.comments, { author, text, isTeamMember }];
+
+      if (supabaseClient) {
+        const { error } = await supabaseClient
+          .from('bb_posts')
+          .update({ comments: updatedComments })
+          .eq('id', postId);
+
+        if (error) {
+          console.error('Erro ao salvar resposta:', error);
+          showToast('Erro ao enviar resposta. Tente novamente.');
+          return;
+        }
+        await loadCommunityPosts();
+      } else {
+        post.comments = updatedComments;
+        savePosts();
+        renderCommunityPosts();
+      }
+
       showToast('Resposta publicada!');
     }
 
