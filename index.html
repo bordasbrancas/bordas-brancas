@@ -686,7 +686,7 @@
           if (!targetEmail || targetEmail.includes("exemplo")) {
             const subject = encodeURIComponent(`[Bordas Brancas - ${category}] ${title}`);
             const body = encodeURIComponent(`Nome/Nick: ${author}\nTipo: ${category}\nE-mail de resposta: ${replyEmail || "Não informado"}\n\nMensagem:\n${content}`);
-            window.location.href = `mailto:bordasbrancas@gmail.com?subject=${subject}&body=${body}`;
+            window.location.href = `mailto:contato@bordasbrancas.com.br?subject=${subject}&body=${body}`;
             return;
           }
 
