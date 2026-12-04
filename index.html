@@ -12,8 +12,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Permanent+Marker&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <!-- Supabase JS Client v2 (para mural compartilhado em tempo real) -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!--  JS Client v2 (para mural compartilhado em tempo real) -->
+  <script src="https://cdn.jsdelivr.net/npm/@/-js@2"></script>
 
   <script>
     tailwind.config = {
@@ -78,20 +78,20 @@
       instagramUrl: "https://instagram.com", // <-- Cole o @Instagram do time
       discordInviteUrl: "https://discord.com", // <-- Cole o link do Discord do time
 
-      // Integração Supabase (Mural Compartilhado entre todos os visitantes)
-      // Preencha com os dados do seu projeto gratuito em supabase.com (Settings > API)
-      supabase: {
-        url: "COLE_SUA_SUPABASE_URL_AQUI", // Ex: https://xyzcompany.supabase.co
-        anonKey: "COLE_SUA_SUPABASE_ANON_KEY_AQUI", // Chave pública anon/publishable
-        teamSecretCode: "BB2026" // <-- Código secreto só para integrantes usarem o selo oficial do time
+      // Integração  (Mural Compartilhado entre todos os visitantes)
+      // Preencha com os dados do seu projeto gratuito em .com (Settings > API)
+      : {
+        url: "https://yipzzhckmsajwrwajbyv.supabase.co/rest/v1/", // Ex: https://xyzcompany..co
+        anonKey: "sb_publishable_ZbtA3YAfr0BBpuZk4VPx2A_R8Fvo2uP", // Chave pública anon/publishable
+        teamSecretCode: "sempreosmesmoscaras" // <-- Código secreto só para integrantes usarem o selo oficial do time
       },
 
       // Configurações da Aba Apoiar (Edite com os dados reais do time)
       support: {
-        pixKey: "contato@bordasbrancas.com.br", // <-- Cole a chave Pix (e-mail, CPF/CNPJ ou chave aleatória)
-        pixReceiverName: "Time Bordas Brancas FaB",
+        pixKey: "bordasbrancas@gmail.com", // <-- Cole a chave Pix (e-mail, CPF/CNPJ ou chave aleatória)
+        pixReceiverName: "Bordas Brancas",
         livepixUrl: "https://livepix.gg", // <-- Link do LivePix / Ko-fi (opcional)
-        partnerContactUrl: "https://instagram.com", // <-- Link direto para contato comercial / Instagram
+        partnerContactUrl: "https://www.instagram.com/bordasbrancas/", // <-- Link direto para contato comercial / Instagram
         partnerTier: {
           name: "Loja Parceira / Patrocínio",
           subtitle: "Parceria Oficial com o Time",
@@ -1049,23 +1049,23 @@
 
     let communityPosts = JSON.parse(localStorage.getItem('bordas_brancas_posts')) || DEFAULT_POSTS;
     let likedPostIds = JSON.parse(localStorage.getItem('bordas_brancas_likes')) || [];
-    let supabaseClient = null;
+    let Client = null;
     let activeVideoFilter = 'todos';
     let activeArticleFilter = 'todos';
     let activeCommunityFilter = 'todos';
 
-    // Inicializa cliente Supabase se URL e Anon Key estiverem preenchidas
-    function initSupabase() {
-      const cfg = TEAM_CONFIG.supabase;
+    // Inicializa cliente  se URL e Anon Key estiverem preenchidas
+    function init() {
+      const cfg = TEAM_CONFIG.;
       if (
-        window.supabase &&
+        window. &&
         cfg &&
         cfg.url &&
         cfg.anonKey &&
         cfg.url.startsWith('http') &&
         !cfg.url.includes('COLE_SUA_')
       ) {
-        supabaseClient = window.supabase.createClient(cfg.url, cfg.anonKey);
+        Client = window..createClient(cfg.url, cfg.anonKey);
         const badge = document.getElementById('db-sync-badge');
         if (badge) {
           badge.textContent = 'Online • Tempo Real';
@@ -1078,7 +1078,7 @@
     // INICIALIZAÇÃO
     // =====================================================================
     document.addEventListener('DOMContentLoaded', async () => {
-      initSupabase();
+      init();
 
       // Conectar links do TEAM_CONFIG
       ['header-yt-btn', 'section-yt-btn', 'sidebar-yt-btn', 'footer-yt-link'].forEach(id => {
@@ -1173,7 +1173,7 @@
 
         let isTeamMember = false;
         if (wantsTeamBadge) {
-          if (teamCodeInput !== TEAM_CONFIG.supabase.teamSecretCode) {
+          if (teamCodeInput !== TEAM_CONFIG..teamSecretCode) {
             showToast('Código do time incorreto! Desmarque a opção ou digite o código.');
             return;
           }
@@ -1192,8 +1192,8 @@
           comments: []
         };
 
-        if (supabaseClient) {
-          const { data, error } = await supabaseClient
+        if (Client) {
+          const { data, error } = await Client
             .from('bb_posts')
             .insert([{
               author: newPost.author,
@@ -1208,7 +1208,7 @@
             .single();
 
           if (error) {
-            console.error('Erro ao salvar no Supabase:', error);
+            console.error('Erro ao salvar no :', error);
             showToast('Erro ao enviar para o banco online. Tente novamente.');
             return;
           }
@@ -1429,7 +1429,7 @@
     }
 
     // =====================================================================
-    // INTERAÇÃO TIME X COMUNIDADE (SUPABASE + FALLBACK LOCAL)
+    // INTERAÇÃO TIME X COMUNIDADE ( + FALLBACK LOCAL)
     // =====================================================================
     function toggleTeamCodeInput(wrapperId, isChecked) {
       const wrap = document.getElementById(wrapperId);
@@ -1448,18 +1448,18 @@
     }
 
     async function loadCommunityPosts() {
-      if (!supabaseClient) {
+      if (!Client) {
         renderCommunityPosts();
         return;
       }
 
-      const { data, error } = await supabaseClient
+      const { data, error } = await Client
         .from('bb_posts')
         .select('*')
         .order('created_at', { ascending: false });
 
       if (error) {
-        console.error('Erro ao carregar posts do Supabase:', error);
+        console.error('Erro ao carregar posts do :', error);
         renderCommunityPosts();
         return;
       }
@@ -1607,8 +1607,8 @@
       post.likes = newLikes;
       renderCommunityPosts();
 
-      if (supabaseClient) {
-        await supabaseClient
+      if (Client) {
+        await Client
           .from('bb_posts')
           .update({ likes: newLikes })
           .eq('id', postId);
@@ -1629,7 +1629,7 @@
 
       let isTeamMember = false;
       if (wantsTeamBadge) {
-        if (teamCode !== TEAM_CONFIG.supabase.teamSecretCode) {
+        if (teamCode !== TEAM_CONFIG..teamSecretCode) {
           showToast('Código do time incorreto!');
           return;
         }
@@ -1641,8 +1641,8 @@
 
       const updatedComments = [...post.comments, { author, text, isTeamMember }];
 
-      if (supabaseClient) {
-        const { error } = await supabaseClient
+      if (Client) {
+        const { error } = await Client
           .from('bb_posts')
           .update({ comments: updatedComments })
           .eq('id', postId);
