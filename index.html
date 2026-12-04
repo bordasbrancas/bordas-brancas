@@ -71,6 +71,7 @@
       teamName: "BORDAS BRANCAS",
       tagline: "TIME DE FLESH AND BLOOD • COMPETITIVO & CONTEÚDO",
       contactEmail: "bordasbrancas@gmail.com",
+      formSubmitKey: "69a30f808d36770dae88e9939df5ac5c",
       youtubeChannelUrl: "https://www.youtube.com/@BordasBrancas",
       youtubeFeaturedVideoId: "jevu9MyNR8w",
       youtubeFeaturedThumb: "https://imgup.com.br/i/wmHKhT0wvP4Xj676v4Ys9u",
@@ -679,14 +680,14 @@
           const title = document.getElementById('contact-title').value.trim();
           const replyEmail = document.getElementById('contact-reply-email').value.trim();
           const content = document.getElementById('contact-content').value.trim();
-          const targetEmail = (TEAM_CONFIG.contactEmail || "").trim();
+          const formEndpoint = (TEAM_CONFIG.formSubmitKey || TEAM_CONFIG.contactEmail || "").trim();
 
           if (!author || !title || !content) return;
 
-          if (!targetEmail || targetEmail.includes("exemplo")) {
+          if (!formEndpoint || formEndpoint.includes("exemplo")) {
             const subject = encodeURIComponent(`[Bordas Brancas - ${category}] ${title}`);
             const body = encodeURIComponent(`Nome/Nick: ${author}\nTipo: ${category}\nE-mail de resposta: ${replyEmail || "Não informado"}\n\nMensagem:\n${content}`);
-            window.location.href = `mailto:contato@bordasbrancas.com.br?subject=${subject}&body=${body}`;
+            window.location.href = `mailto:bordasbrancas@gmail.com?subject=${subject}&body=${body}`;
             return;
           }
 
@@ -698,30 +699,36 @@
           }
 
           try {
-            const response = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(targetEmail)}`, {
+            const formData = new FormData();
+            formData.append('_subject', `[Bordas Brancas - ${category}] ${title}`);
+            formData.append('_captcha', 'false');
+            formData.append('_template', 'table');
+            formData.append('Nick ou Nome', author);
+            formData.append('Tipo de Interação', category);
+            formData.append('Assunto ou Herói', title);
+            formData.append('E-mail ou Discord', replyEmail || 'Não informado');
+            formData.append('Mensagem', content);
+
+            const response = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(formEndpoint)}`, {
               method: 'POST',
               headers: {
-                'Content-Type': 'application/json',
                 'Accept': 'application/json'
               },
-              body: JSON.stringify({
-                _subject: `[Bordas Brancas - ${category}] ${title}`,
-                Nick_ou_Nome: author,
-                Tipo_de_Interacao: category,
-                Assunto_ou_Heroi: title,
-                Email_para_Resposta: replyEmail || 'Não informado',
-                Mensagem: content
-              })
+              body: formData
             });
 
-            if (response.ok) {
+            const data = await response.json().catch(() => ({}));
+
+            if (response.ok && (data.success === 'true' || data.success === true || Object.keys(data).length === 0)) {
               contactForm.reset();
               showToast('Mensagem enviada para o e-mail do time!');
             } else {
-              throw new Error('Falha no envio');
+              throw new Error(data.message || 'Falha no envio');
             }
           } catch (err) {
-            showToast('Não foi possível enviar agora. Tente novamente.');
+            showToast(err && err.message && err.message !== 'Failed to fetch'
+              ? err.message
+              : 'Erro ao enviar. Verifique se o site está online (https://).');
           } finally {
             if (submitBtn) {
               submitBtn.disabled = false;
