@@ -70,7 +70,7 @@
     const TEAM_CONFIG = {
       teamName: "BORDAS BRANCAS",
       tagline: "TIME DE FLESH AND BLOOD • COMPETITIVO & CONTEÚDO",
-      contactEmail: "contato@bordasbrancas.com.br",
+      contactEmail: "bordasbrancas@gmail.com",
       youtubeChannelUrl: "https://www.youtube.com/@BordasBrancas",
       youtubeFeaturedVideoId: "jevu9MyNR8w",
       youtubeFeaturedThumb: "https://imgup.com.br/i/wmHKhT0wvP4Xj676v4Ys9u",
@@ -79,7 +79,7 @@
       discordInviteUrl: "https://discord.com",
 
       support: {
-        pixKey: "contato@bordasbrancas.com.br",
+        pixKey: "bordasbrancas@gmail.com",
         pixReceiverName: "Time Bordas Brancas FaB",
         livepixUrl: "https://livepix.gg",
         partnerContactUrl: "https://instagram.com",
@@ -396,7 +396,7 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
               <span class="text-xs text-zinc-400">
                 <i class="fa-solid fa-lock text-white mr-1"></i>
-                Enviado diretamente para <strong id="contact-email-display" class="text-white">contato@bordasbrancas.com.br</strong>
+                Enviado diretamente para <strong id="contact-email-display" class="text-white">bordasbrancas@gmail.com</strong>
               </span>
               <button type="submit" id="contact-submit-btn"
                       class="px-6 py-3 bg-white hover:bg-zinc-200 text-black font-display font-bold text-xs uppercase tracking-wider border-2 border-white shadow-white-hard-sm transition-colors">
@@ -478,7 +478,7 @@
               <span class="block text-[10px] font-display font-bold uppercase tracking-wider text-zinc-400 mb-1">
                 Chave Pix (<span id="pix-receiver-label">Time Bordas Brancas FaB</span>)
               </span>
-              <input id="pix-key-field" type="text" readonly value="contato@bordasbrancas.com.br"
+              <input id="pix-key-field" type="text" readonly value="bordasbrancas@gmail.com"
                      class="w-full bg-transparent text-white font-mono text-xs sm:text-sm focus:outline-none select-all" />
             </div>
             <button type="button" onclick="copyPixKey()"
@@ -686,7 +686,7 @@
           if (!targetEmail || targetEmail.includes("exemplo")) {
             const subject = encodeURIComponent(`[Bordas Brancas - ${category}] ${title}`);
             const body = encodeURIComponent(`Nome/Nick: ${author}\nTipo: ${category}\nE-mail de resposta: ${replyEmail || "Não informado"}\n\nMensagem:\n${content}`);
-            window.location.href = `mailto:contato@bordasbrancas.com.br?subject=${subject}&body=${body}`;
+            window.location.href = `mailto:bordasbrancas@gmail.com?subject=${subject}&body=${body}`;
             return;
           }
 
