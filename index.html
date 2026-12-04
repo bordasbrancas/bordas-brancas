@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BORDAS BRANCAS — Time Competitivo & Conteúdo de Flesh and Blood</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Permanent Marker (estética brush fiel à logo), Space Grotesk e Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Permanent+Marker&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            brush: ['Permanent Marker', 'cursive'],
+          },
+          colors: {
+            bb: {
+              black: '#050505',
+              surface: '#0E0E10',
+              card: '#141417',
+              elevated: '#1D1D22',
+              border: '#2E2E35',
+              red: '#E11D48', // Acento pontual apenas para indicador ao vivo / YouTube
+            }
+          },
+          boxShadow: {
+            'white-hard': '5px 5px 0px 0px #FFFFFF',
+            'white-hard-sm': '3px 3px 0px 0px #FFFFFF',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Moldura característica inspirada na logo Bordas Brancas */
+    .bb-frame {
+      border: 2px solid #FFFFFF;
+      box-shadow: 4px 4px 0px 0px #FFFFFF;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .bb-frame:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px 0px #FFFFFF;
+    }
+    .bb-frame-static {
+      border: 2px solid #FFFFFF;
+    }
+    .bb-text-skew {
+      display: inline-block;
+      transform: skewX(-6deg);
+    }
+  </style>
+</head>
+<body class="bg-bb-black text-zinc-200 font-sans antialiased selection:bg-white selection:text-black overflow-x-hidden">
+
+  <!-- ===================================================================== -->
+  <!-- CONFIGURAÇÃO CENTRAL DO TIME BORDAS BRANCAS (EDITE AQUI FACILMENTE)   -->
+  <!-- ===================================================================== -->
+  <script>
+    const TEAM_CONFIG = {
+      teamName: "BORDAS BRANCAS",
+      tagline: "TIME DE FLESH AND BLOOD • COMPETITIVO & CONTEÚDO",
+      youtubeChannelUrl: "https://www.youtube.com/@FleshAndBloodTCG", // <-- Cole o link do YouTube do time
+      youtubeFeaturedVideoId: "0S1r6V8aF8E", // <-- Cole o ID do vídeo mais recente (11 caracteres após v=)
+      instagramUrl: "https://instagram.com", // <-- Cole o @Instagram do time
+      discordInviteUrl: "https://discord.com", // <-- Cole o link do Discord do time
+
+      // Configurações da Aba Apoiar (Edite com os dados reais do time)
+      support: {
+        pixKey: "contato@bordasbrancas.com.br", // <-- Cole a chave Pix (e-mail, CPF/CNPJ ou chave aleatória)
+        pixReceiverName: "Time Bordas Brancas FaB",
+        livepixUrl: "https://livepix.gg", // <-- Link do LivePix / Ko-fi (opcional)
+        partnerContactUrl: "https://instagram.com", // <-- Link direto para contato comercial / Instagram
+        partnerTier: {
+          name: "Loja Parceira / Patrocínio",
+          subtitle: "Parceria Oficial com o Time",
+          badge: "Parceiro Oficial",
+          ctaText: "Falar com o Time",
+          perks: [
+            "Logo da sua loja ou marca estampada nas lives e vídeos do canal",
+            "Divulgação de Armories, Skirmishes e eventos da sua loja",
+            "Presença do elenco Bordas Brancas em eventos presenciais",
+            "Ações, coberturas e sorteios exclusivos para a comunidade"
+          ]
+        }
+      },
+      
+      // Elenco / Integrantes do Time Bordas Brancas
+      roster: [
+        {
+          nick: "Player 01",
+          role: "Capitão • Deckbuilder",
+          mainHeroes: ["Bravo", "Victor Goldmane"],
+          bio: "Focado em controle de mesa, leitura de ciclo e construção de sideboards para torneios presenciais.",
+          playstyle: "Guardian / Control",
+          achievements: "Top 8 Road to Nationals"
+        },
+        {
+          nick: "Player 02",
+          role: "Estrategista • Aggro",
+          mainHeroes: ["Kayo", "Fai"],
+          bio: "Especialista em linhas ofensivas de alto dano por turno e pressão constante desde o turno 1.",
+          playstyle: "Brute / Ninja Aggro",
+          achievements: "Campeão Skirmish Local"
+        },
+        {
+          nick: "Player 03",
+          role: "Tech & Combo Specialist",
+          mainHeroes: ["Dash I/O", "Kano"],
+          bio: "Responsável por testar listas fora do radar e otimizar sequências explosivas de combo.",
+          playstyle: "Mechanologist / Wizard",
+          achievements: "Múltiplos Tops Armory"
+        },
+        {
+          nick: "Player 04",
+          role: "Conteúdo & Comunidade",
+          mainHeroes: ["Dorinthea", "Kassai"],
+          bio: "Conduz os guias para iniciantes, narra gameplays no canal e organiza os treinos abertos do time.",
+          playstyle: "Warrior / Midrange",
+          achievements: "Organizador Comunidade"
+        }
+      ]
+    };
+  </script>
+
+  <!-- ===================================================================== -->
+  <!-- HEADER / BARRA DE NAVEGAÇÃO BORDAS BRANCAS                            -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-bb-black/95 backdrop-blur-md border-b-2 border-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        
+        <!-- Logo Oficial Bordas Brancas -->
+        <a href="#inicio" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 sm:w-12 sm:h-12 bg-black border-[3px] border-white flex flex-col items-center justify-center leading-none p-1 shadow-white-hard-sm group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">
+            <span class="font-brush text-white text-[10px] sm:text-[11px] tracking-tight -rotate-3">BORDAS</span>
+            <span class="font-brush text-white text-[10px] sm:text-[11px] tracking-tight -rotate-3">BRANCAS</span>
+          </div>
+          <div>
+            <span class="font-brush text-lg sm:text-xl tracking-wide text-white block leading-none bb-text-skew">
+              BORDAS BRANCAS
+            </span>
+            <span class="text-[10px] font-display uppercase tracking-[0.2em] text-zinc-400 block mt-1">
+              Flesh and Blood Team
+            </span>
+          </div>
+        </a>
+
+        <!-- Navegação Desktop -->
+        <nav class="hidden lg:flex items-center gap-6 text-xs font-display font-bold uppercase tracking-wider text-zinc-300">
+          <a href="#inicio" class="hover:text-white transition-colors">O Time</a>
+          <a href="#elenco" class="hover:text-white transition-colors">Elenco (Roster)</a>
+          <a href="#youtube" class="hover:text-white transition-colors">YouTube</a>
+          <a href="#analises" class="hover:text-white transition-colors">Análises & Meta</a>
+          <a href="#comunidade" class="hover:text-white transition-colors">Interaja Conosco</a>
+          <a href="#apoiar" class="px-3 py-1.5 bg-black border-2 border-white text-white hover:bg-white hover:text-black transition-colors">
+            <i class="fa-solid fa-heart mr-1"></i> Apoiar
+          </a>
+        </nav>
+
+        <!-- Ações Direitas -->
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          <a id="header-yt-btn" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 px-3.5 py-2 bg-white hover:bg-zinc-200 text-black font-display font-bold text-xs uppercase tracking-wider border-2 border-white transition-colors">
+            <i class="fa-brands fa-youtube text-bb-red text-base"></i>
+            <span class="hidden sm:inline">Canal Oficial</span>
+          </a>
+
+          <button id="mobile-menu-btn" aria-label="Abrir Menu"
+                  class="lg:hidden w-10 h-10 bg-black border-2 border-white text-white flex items-center justify-center hover:bg-white hover:text-black transition-colors">
+            <i class="fa-solid fa-bars text-base"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-bb-surface border-b-2 border-white px-4 pt-3 pb-5 space-y-2">
+      <a href="#inicio" class="mobile-nav-link block px-3 py-2.5 font-display font-bold text-xs uppercase tracking-wider text-white hover:bg-white hover:text-black">O Time</a>
+      <a href="#elenco" class="mobile-nav-link block px-3 py-2.5 font-display font-bold text-xs uppercase tracking-wider text-white hover:bg-white hover:text-black">Elenco (Roster)</a>
+      <a href="#youtube" class="mobile-nav-link block px-3 py-2.5 font-display font-bold text-xs uppercase tracking-wider text-white hover:bg-white hover:text-black">YouTube do Time</a>
+      <a href="#analises" class="mobile-nav-link block px-3 py-2.5 font-display font-bold text-xs uppercase tracking-wider text-white hover:bg-white hover:text-black">Análises & Meta</a>
+      <a href="#comunidade" class="mobile-nav-link block px-3 py-2.5 font-display font-bold text-xs uppercase tracking-wider text-white hover:bg-white hover:text-black">Interaja com o Time</a>
+      <a href="#apoiar" class="mobile-nav-link block px-3 py-2.5 font-display font-bold text-xs uppercase tracking-wider bg-white text-black">
+        <i class="fa-solid fa-heart mr-1.5"></i> Apoiar o Time
+      </a>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- HERO SECTION: IDENTIDADE DO TIME BORDAS BRANCAS                       -->
+  <!-- ===================================================================== -->
+  <section id="inicio" class="relative border-b-2 border-white bg-bb-black">
+    <!-- Textura sutil de grade monocromática -->
+    <div class="pointer-events-none absolute inset-0 opacity-[0.04]"
+         style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 24px 24px;"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 relative">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        
+        <!-- Coluna Esquerda: Emblema + Manifesto do Time -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 bg-white text-black font-display font-bold text-xs uppercase tracking-widest">
+            <span class="w-2 h-2 bg-black"></span>
+            TIME BRASILEIRO DE FLESH AND BLOOD
+          </div>
+
+          <!-- Bloco Visual da Marca inspirado na Logo enviada -->
+          <div class="flex flex-col sm:flex-row sm:items-center gap-5">
+            <div class="w-28 h-28 sm:w-32 sm:h-32 bg-black border-[5px] border-white flex flex-col items-center justify-center p-2 shrink-0 shadow-white-hard">
+              <span class="font-brush text-white text-2xl sm:text-[26px] leading-none -rotate-3 tracking-wide">BORDAS</span>
+              <span class="font-brush text-white text-2xl sm:text-[26px] leading-none -rotate-3 tracking-wide mt-1">BRANCAS</span>
+            </div>
+            <div>
+              <h1 class="font-brush text-3xl sm:text-5xl text-white leading-tight bb-text-skew">
+                BORDAS BRANCAS
+              </h1>
+              <p class="font-display font-bold text-sm sm:text-base uppercase tracking-widest text-zinc-400 mt-1">
+                Da mesa da loja local aos grandes palcos.
+              </p>
+            </div>
+          </div>
+
+          <p class="text-zinc-300 text-base sm:text-lg leading-relaxed">
+            Somos um coletivo de jogadores apaixonados por <strong>Flesh and Blood TCG</strong>. Unimos treino competitivo, criação de conteúdo sem enrolação no YouTube e proximidade real com a comunidade brasileira para evoluirmos juntos a cada partida.
+          </p>
+
+          <!-- Botões de Ação Alto Contraste -->
+          <div class="flex flex-wrap items-center gap-4 pt-1">
+            <a href="#comunidade"
+               class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 bg-white hover:bg-zinc-200 text-black font-display font-bold text-xs sm:text-sm uppercase tracking-wider border-2 border-white shadow-white-hard-sm transition-all">
+              <i class="fa-solid fa-comments"></i>
+              Falar com o Time
+            </a>
+            <a href="#youtube"
+               class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 bg-black hover:bg-zinc-900 text-white font-display font-bold text-xs sm:text-sm uppercase tracking-wider border-2 border-white transition-all">
+              <i class="fa-brands fa-youtube text-bb-red text-base"></i>
+              Assistir Episódios
+            </a>
+          </div>
+
+          <!-- Pilares do Time -->
+          <div class="grid grid-cols-3 gap-4 pt-5 border-t border-zinc-800">
+            <div>
+              <span class="font-display font-bold text-lg sm:text-xl text-white block">COMPETITIVO</span>
+              <span class="text-xs text-zinc-400">Armories, Skirmish & RTN</span>
+            </div>
+            <div>
+              <span class="font-display font-bold text-lg sm:text-xl text-white block">YOUTUBE</span>
+              <span class="text-xs text-zinc-400">Deck Techs & Gameplays</span>
+            </div>
+            <div>
+              <span class="font-display font-bold text-lg sm:text-xl text-white block">COMUNIDADE</span>
+              <span class="text-xs text-zinc-400">Treino & Troca de Ideias</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Coluna Direita: Player em Destaque com Moldura Branca -->
+        <div class="lg:col-span-6">
+          <div class="bg-bb-surface bb-frame p-3 sm:p-4">
+            <div class="flex items-center justify-between mb-3 pb-2 border-b border-zinc-800">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 bg-white text-black font-display font-bold text-[11px] uppercase tracking-wider">
+                  <i class="fa-brands fa-youtube text-bb-red mr-1"></i> Último Vídeo
+                </span>
+                <span class="text-xs text-zinc-400 hidden sm:inline">Canal Bordas Brancas</span>
+              </div>
+              <button onclick="openYoutubeConfigModal()" class="text-xs font-semibold text-white hover:underline underline-offset-4">
+                Trocar ID do vídeo
+              </button>
+            </div>
+
+            <!-- Player 16:9 -->
+            <div id="hero-video-wrapper"
+                 onclick="playHeroVideo()"
+                 class="relative w-full aspect-video bg-black border-2 border-zinc-800 overflow-hidden group cursor-pointer">
+              <img id="hero-thumb"
+                   src="https://placehold.co/1280x720/050505/FFFFFF?text=BORDAS+BRANCAS+%E2%80%A2+ULTIMO+VIDEO"
+                   alt="Vídeo em destaque Bordas Brancas"
+                   class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-500" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent"></div>
+              
+              <!-- Botão Play Central Quadrado/Branco -->
+              <div class="absolute inset-0 flex items-center justify-center">
+                <div class="w-16 h-16 sm:w-20 sm:h-20 bg-white text-black border-2 border-black flex items-center justify-center shadow-white-hard group-hover:scale-110 transition-transform">
+                  <i class="fa-solid fa-play text-2xl ml-1"></i>
+                </div>
+              </div>
+
+              <div class="absolute bottom-3 left-4 right-4">
+                <span class="inline-block px-2 py-0.5 bg-black/90 border border-white text-white text-[10px] font-display font-bold uppercase tracking-wider mb-1">
+                  Episódio em Destaque
+                </span>
+                <h2 class="text-white font-display font-bold text-sm sm:text-lg line-clamp-1">
+                  Análise do Meta & Preparação do Time Bordas Brancas para a Temporada
+                </h2>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SEÇÃO: O TIME — ELENCO / ROSTER BORDAS BRANCAS                        -->
+  <!-- ===================================================================== -->
+  <section id="elenco" class="py-14 sm:py-20 bg-bb-surface border-b-2 border-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="font-display font-bold text-xs uppercase tracking-[0.2em] text-zinc-400">Quem Faz Acontecer</span>
+          <h2 class="font-brush text-2xl sm:text-4xl text-white mt-1 bb-text-skew">ELENCO BORDAS BRANCAS</h2>
+          <p class="text-zinc-400 text-sm mt-1">Conheça os jogadores por trás do time, nossos heróis favoritos e o que cada um traz para a mesa.</p>
+        </div>
+        <span class="text-xs font-display font-bold uppercase tracking-wider px-3 py-1.5 bg-black border border-white text-white self-start md:self-auto">
+          Line-up Oficial
+        </span>
+      </div>
+
+      <!-- Grade de Integrantes (Renderizada via TEAM_CONFIG.roster) -->
+      <div id="roster-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Cards injetados pelo JS -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SEÇÃO: INTEGRAÇÃO COM O YOUTUBE DO TIME                               -->
+  <!-- ===================================================================== -->
+  <section id="youtube" class="py-14 sm:py-20 bg-bb-black border-b-2 border-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="font-display font-bold text-xs uppercase tracking-[0.2em] text-zinc-400">Conteúdo Audiovisual</span>
+          <h2 class="font-brush text-2xl sm:text-4xl text-white mt-1 bb-text-skew">CANAL BORDAS BRANCAS</h2>
+          <p class="text-zinc-400 text-sm mt-1">Deck techs comentados, vlogs de campeonatos, partidas narradas e papo reto sobre o jogo.</p>
+        </div>
+
+        <!-- Filtros de Séries do Canal -->
+        <div class="flex flex-wrap gap-2" id="video-filters">
+          <button data-filter="todos" class="video-filter-btn active px-4 py-2 font-display font-bold text-xs uppercase tracking-wider bg-white text-black border-2 border-white transition-all">
+            Todos
+          </button>
+          <button data-filter="Deck Tech" class="video-filter-btn px-4 py-2 font-display font-bold text-xs uppercase tracking-wider bg-black text-zinc-300 border-2 border-zinc-700 hover:border-white transition-all">
+            Deck Tech
+          </button>
+          <button data-filter="Gameplay" class="video-filter-btn px-4 py-2 font-display font-bold text-xs uppercase tracking-wider bg-black text-zinc-300 border-2 border-zinc-700 hover:border-white transition-all">
+            Gameplay
+          </button>
+          <button data-filter="Vlog & Torneios" class="video-filter-btn px-4 py-2 font-display font-bold text-xs uppercase tracking-wider bg-black text-zinc-300 border-2 border-zinc-700 hover:border-white transition-all">
+            Vlog & Torneios
+          </button>
+        </div>
+      </div>
+
+      <!-- Grade de Vídeos -->
+      <div id="videos-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Injetado via JS -->
+      </div>
+
+      <!-- Faixa CTA Inscrição -->
+      <div class="mt-10 bg-bb-surface bb-frame p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-4 text-center sm:text-left">
+          <div class="w-12 h-12 bg-black border-2 border-white flex items-center justify-center text-bb-red shrink-0 mx-auto sm:mx-0">
+            <i class="fa-brands fa-youtube text-2xl"></i>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-white text-base sm:text-lg uppercase">Acompanhe o Time no YouTube</h3>
+            <p class="text-zinc-400 text-xs sm:text-sm">Inscreva-se para fortalecer a cena brasileira de Flesh and Blood e não perder os próximos vídeos.</p>
+          </div>
+        </div>
+        <a id="section-yt-btn" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer"
+           class="px-6 py-3 bg-white hover:bg-zinc-200 text-black font-display font-bold text-xs uppercase tracking-wider border-2 border-white shrink-0 transition-colors">
+          Inscrever-se Agora
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SEÇÃO: ANÁLISES & ARTIGOS DO TIME                                     -->
+  <!-- ===================================================================== -->
+  <section id="analises" class="py-14 sm:py-20 bg-bb-surface border-b-2 border-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="font-display font-bold text-xs uppercase tracking-[0.2em] text-zinc-400">Caderno de Treino</span>
+          <h2 class="font-brush text-2xl sm:text-4xl text-white mt-1 bb-text-skew">ARTIGOS & ANÁLISES DO TIME</h2>
+          <p class="text-zinc-400 text-sm mt-1">Textos escritos pelos integrantes do Bordas Brancas sobre o jogo, matchups e economia.</p>
+        </div>
+
+        <div class="flex flex-wrap gap-2" id="article-filters">
+          <button data-tag="todos" class="article-filter-btn active px-4 py-2 font-display font-bold text-xs uppercase tracking-wider bg-white text-black border-2 border-white transition-all">
+            Todos
+          </button>
+          <button data-tag="Meta & Sideboard" class="article-filter-btn px-4 py-2 font-display font-bold text-xs uppercase tracking-wider bg-black text-zinc-300 border-2 border-zinc-700 hover:border-white transition-all">
+            Meta & Sideboard
+          </button>
+          <button data-tag="Guia de Herói" class="article-filter-btn px-4 py-2 font-display font-bold text-xs uppercase tracking-wider bg-black text-zinc-300 border-2 border-zinc-700 hover:border-white transition-all">
+            Guia de Herói
+          </button>
+          <button data-tag="Iniciantes" class="article-filter-btn px-4 py-2 font-display font-bold text-xs uppercase tracking-wider bg-black text-zinc-300 border-2 border-zinc-700 hover:border-white transition-all">
+            Iniciantes
+          </button>
+        </div>
+      </div>
+
+      <div id="articles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Injetado via JS -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SEÇÃO: INTERAÇÃO TIME X COMUNIDADE (ESPAÇO DOS JOGADORES)             -->
+  <!-- ===================================================================== -->
+  <section id="comunidade" class="py-14 sm:py-20 bg-bb-black border-b-2 border-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="mb-10">
+        <span class="font-display font-bold text-xs uppercase tracking-[0.2em] text-zinc-400">Linha Direta com o Elenco</span>
+        <h2 class="font-brush text-2xl sm:text-4xl text-white mt-1 bb-text-skew">ESPAÇO DOS JOGADORES</h2>
+        <p class="text-zinc-400 text-sm mt-1">
+          Mande sua lista do Fabrary para analisarmos em vídeo, tire dúvidas com os jogadores do time ou marque treino com a galera.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- COLUNA PRINCIPAL (8 cols): Envio para o Time + Mural Interativo -->
+        <div class="lg:col-span-8 space-y-6">
+          
+          <!-- Formulário "Mande seu Deck / Pergunta para o Time" -->
+          <div class="bg-bb-surface bb-frame p-5 sm:p-6">
+            <div class="flex items-center justify-between mb-4 pb-3 border-b border-zinc-800">
+              <h3 class="font-display font-bold text-white text-base sm:text-lg uppercase flex items-center gap-2">
+                <i class="fa-solid fa-paper-plane"></i>
+                Mande seu Deck ou Pergunta para o Time
+              </h3>
+              <span class="text-[11px] font-display font-bold uppercase px-2 py-0.5 bg-white text-black">Aberto</span>
+            </div>
+
+            <form id="new-post-form" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-display font-bold uppercase tracking-wider text-zinc-400 mb-1.5">Seu Nick / Nome</label>
+                  <input type="text" id="post-author" required placeholder="Ex: Gabriel_Bravo"
+                         class="w-full px-3.5 py-2.5 bg-black border-2 border-zinc-700 focus:border-white text-sm text-white focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-display font-bold uppercase tracking-wider text-zinc-400 mb-1.5">Tipo de Interação</label>
+                  <select id="post-category"
+                          class="w-full px-3.5 py-2.5 bg-black border-2 border-zinc-700 focus:border-white text-sm text-white focus:outline-none">
+                    <option value="Analisem meu Deck">Analisem meu Deck (Fabrary)</option>
+                    <option value="Pergunta para o Time">Pergunta para o Time / Próximo Vídeo</option>
+                    <option value="Dúvida de Regras">Dúvida de Regras / Interação</option>
+                    <option value="Procurando Treino">Procurando Treino (Talishar / Loja)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-display font-bold uppercase tracking-wider text-zinc-400 mb-1.5">Assunto / Herói</label>
+                <input type="text" id="post-title" required placeholder="Ex: [Kayo CC] Como jogar contra decks de Guardian?"
+                       class="w-full px-3.5 py-2.5 bg-black border-2 border-zinc-700 focus:border-white text-sm text-white focus:outline-none" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-display font-bold uppercase tracking-wider text-zinc-400 mb-1.5">Mensagem ou Link do Fabrary</label>
+                <textarea id="post-content" rows="3" required placeholder="Cole o link da sua lista do Fabrary ou escreva sua dúvida para o time responder..."
+                          class="w-full px-3.5 py-2.5 bg-black border-2 border-zinc-700 focus:border-white text-sm text-white focus:outline-none"></textarea>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <label class="inline-flex items-center gap-2 text-xs text-zinc-400 cursor-pointer select-none">
+                  <input type="checkbox" id="post-as-team" class="w-4 h-4 accent-white bg-black border-white" />
+                  <span>Postar como <strong>Membro Bordas Brancas</strong> (selo oficial)</span>
+                </label>
+
+                <button type="submit"
+                        class="px-6 py-2.5 bg-white hover:bg-zinc-200 text-black font-display font-bold text-xs uppercase tracking-wider border-2 border-white shadow-white-hard-sm transition-all">
+                  Publicar no Mural
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Filtros do Mural -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <div class="flex flex-wrap gap-2" id="community-filters">
+              <button data-cat="todos" class="comm-filter-btn active px-3.5 py-1.5 font-display font-bold text-xs uppercase bg-white text-black border border-white">
+                Tudo
+              </button>
+              <button data-cat="Analisem meu Deck" class="comm-filter-btn px-3.5 py-1.5 font-display font-bold text-xs uppercase bg-black text-zinc-400 border border-zinc-700 hover:border-white hover:text-white">
+                Decks Enviados
+              </button>
+              <button data-cat="Pergunta para o Time" class="comm-filter-btn px-3.5 py-1.5 font-display font-bold text-xs uppercase bg-black text-zinc-400 border border-zinc-700 hover:border-white hover:text-white">
+                Perguntas ao Time
+              </button>
+              <button data-cat="Dúvida de Regras" class="comm-filter-btn px-3.5 py-1.5 font-display font-bold text-xs uppercase bg-black text-zinc-400 border border-zinc-700 hover:border-white hover:text-white">
+                Regras
+              </button>
+            </div>
+            <span id="posts-count" class="text-xs font-display font-bold uppercase text-zinc-400"></span>
+          </div>
+
+          <!-- Lista de Tópicos -->
+          <div id="community-posts-list" class="space-y-5">
+            <!-- Injetado via JS -->
+          </div>
+        </div>
+
+        <!-- COLUNA LATERAL (4 cols): Agenda "Onde Vamos Jogar" + Redes do Time -->
+        <aside class="lg:col-span-4 space-y-6">
+          
+          <!-- Card "Onde Vamos Jogar" -->
+          <div class="bg-bb-surface bb-frame p-6">
+            <div class="flex items-center justify-between mb-4 pb-3 border-b border-zinc-800">
+              <h3 class="font-display font-bold text-white text-base uppercase flex items-center gap-2">
+                <i class="fa-solid fa-location-crosshairs"></i>
+                Onde Vamos Jogar
+              </h3>
+              <span class="px-2 py-0.5 bg-white text-black font-display font-bold text-[10px] uppercase">Agenda</span>
+            </div>
+
+            <p class="text-xs text-zinc-400 mb-4 leading-relaxed">
+              Vai colar em algum desses eventos? Procure a galera de camiseta/playmat <strong>Bordas Brancas</strong> para trocar ideia ou jogar uma partida!
+            </p>
+
+            <div class="space-y-3.5">
+              <div class="p-3.5 bg-black border border-zinc-700 hover:border-white transition-colors">
+                <div class="flex items-center justify-between text-[11px] font-display font-bold uppercase text-white mb-1">
+                  <span>Esta Quinta • 19h30</span>
+                  <span class="px-1.5 py-0.5 bg-zinc-800 text-zinc-200">Armory CC</span>
+                </div>
+                <h4 class="text-white font-bold text-sm">Armory Semanal — Classic Constructed</h4>
+                <p class="text-xs text-zinc-400 mt-1">3 integrantes confirmados • Treino pré-torneio</p>
+              </div>
+
+              <div class="p-3.5 bg-black border border-zinc-700 hover:border-white transition-colors">
+                <div class="flex items-center justify-between text-[11px] font-display font-bold uppercase text-white mb-1">
+                  <span>Sábado • 13h00</span>
+                  <span class="px-1.5 py-0.5 bg-zinc-800 text-zinc-200">Competitivo</span>
+                </div>
+                <h4 class="text-white font-bold text-sm">Etapa Skirmish / Road to Nationals</h4>
+                <p class="text-xs text-zinc-400 mt-1">Time completo • Cobertura e vlog para o YouTube</p>
+              </div>
+
+              <div class="p-3.5 bg-black border border-zinc-700 hover:border-white transition-colors">
+                <div class="flex items-center justify-between text-[11px] font-display font-bold uppercase text-white mb-1">
+                  <span>Domingo • 20h00</span>
+                  <span class="px-1.5 py-0.5 bg-zinc-800 text-zinc-200">Online</span>
+                </div>
+                <h4 class="text-white font-bold text-sm">Lobby Aberto no Talishar + Voz</h4>
+                <p class="text-xs text-zinc-400 mt-1">Partidas abertas contra inscritos do canal</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card Redes Sociais & Discord -->
+          <div class="bg-bb-surface bb-frame-static p-6 space-y-4">
+            <h3 class="font-display font-bold text-white text-base uppercase">Conecte-se ao Time</h3>
+            <p class="text-xs text-zinc-400 leading-relaxed">
+              Acompanhe os bastidores dos campeonatos, enquetes de próximos vídeos e trocas de cartas nos nossos canais oficiais.
+            </p>
+            <div class="space-y-2.5">
+              <a id="sidebar-yt-btn" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer"
+                 class="w-full flex items-center justify-between px-4 py-3 bg-black hover:bg-white text-white hover:text-black border-2 border-white font-display font-bold text-xs uppercase tracking-wider transition-colors">
+                <span class="flex items-center gap-2.5"><i class="fa-brands fa-youtube text-bb-red text-base"></i> YouTube Bordas Brancas</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </a>
+              <a id="sidebar-discord-btn" href="https://discord.com" target="_blank" rel="noopener noreferrer"
+                 class="w-full flex items-center justify-between px-4 py-3 bg-black hover:bg-white text-white hover:text-black border-2 border-white font-display font-bold text-xs uppercase tracking-wider transition-colors">
+                <span class="flex items-center gap-2.5"><i class="fa-brands fa-discord text-base"></i> Discord da Comunidade</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </a>
+              <a id="sidebar-insta-btn" href="https://instagram.com" target="_blank" rel="noopener noreferrer"
+                 class="w-full flex items-center justify-between px-4 py-3 bg-black hover:bg-white text-white hover:text-black border-2 border-white font-display font-bold text-xs uppercase tracking-wider transition-colors">
+                <span class="flex items-center gap-2.5"><i class="fa-brands fa-instagram text-base"></i> Instagram @bordasbrancas</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </a>
+            </div>
+          </div>
+
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SEÇÃO: APOIAR O TIME (DOAÇÃO PONTUAL VIA PIX & PARCERIA)             -->
+  <!-- ===================================================================== -->
+  <section id="apoiar" class="py-14 sm:py-20 bg-bb-surface border-b-2 border-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Cabeçalho da Seção -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="font-display font-bold text-xs uppercase tracking-[0.2em] text-zinc-400">Fortaleça o Projeto</span>
+          <h2 class="font-brush text-2xl sm:text-4xl text-white mt-1 bb-text-skew">APOIE O BORDAS BRANCAS</h2>
+          <p class="text-zinc-400 text-sm mt-1 max-w-2xl">
+            Seu apoio mantém nossos vídeos semanais no ar, ajuda a custear viagens para torneios competitivos e financia sorteios para a comunidade brasileira de Flesh and Blood.
+          </p>
+        </div>
+        <span class="text-xs font-display font-bold uppercase tracking-wider px-3 py-1.5 bg-white text-black self-start md:self-auto">
+          100% Independente
+        </span>
+      </div>
+
+      <!-- Bloco Superior: Apoio Pontual via Pix / LivePix -->
+      <div class="bg-bb-black bb-frame p-6 sm:p-8 mb-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          
+          <div class="lg:col-span-7 space-y-4">
+            <div class="inline-flex items-center gap-2 px-2.5 py-1 bg-white text-black font-display font-bold text-[11px] uppercase tracking-wider">
+              <i class="fa-solid fa-bolt"></i> Apoio Pontual • Sem Assinatura
+            </div>
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-white uppercase">
+              Mande uma Força via Pix ou LivePix
+            </h3>
+            <p class="text-zinc-300 text-sm leading-relaxed">
+              Curtiu um Deck Tech, aprendeu uma linha nova ou quer ajudar o elenco na próxima viagem de campeonato? Qualquer valor faz diferença direta na produção do canal.
+            </p>
+
+            <!-- Caixa da Chave Pix com Botão de Copiar -->
+            <div class="pt-1">
+              <label class="block text-[11px] font-display font-bold uppercase tracking-wider text-zinc-400 mb-1.5">
+                Chave Pix Oficial (<span id="pix-receiver-label">Time Bordas Brancas FaB</span>)
+              </label>
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+                <input type="text" id="pix-key-field" readonly
+                       value="contato@bordasbrancas.com.br"
+                       class="flex-1 px-4 py-3 bg-bb-surface border-2 border-white text-white font-mono text-xs sm:text-sm select-all focus:outline-none" />
+                <button type="button" id="copy-pix-btn" onclick="copyPixKey()"
+                        class="px-5 py-3 bg-white hover:bg-zinc-200 text-black font-display font-bold text-xs uppercase tracking-wider border-2 border-white shadow-white-hard-sm transition-all flex items-center justify-center gap-2 shrink-0">
+                  <i class="fa-regular fa-copy"></i>
+                  <span id="copy-pix-text">Copiar Chave Pix</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card Lateral LivePix / Mensagem na Tela -->
+          <div class="lg:col-span-5 bg-bb-surface border-2 border-zinc-700 p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="font-display font-bold text-sm text-white uppercase">Apoio com Mensagem</span>
+              <i class="fa-solid fa-message text-white"></i>
+            </div>
+            <p class="text-xs text-zinc-400 leading-relaxed">
+              Prefere enviar um recado para aparecer nas nossas lives ou ser lido no próximo vídeo do canal? Use nosso link direto no LivePix:
+            </p>
+            <a id="livepix-support-btn" href="https://livepix.gg" target="_blank" rel="noopener noreferrer"
+               class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 bg-black hover:bg-white text-white hover:text-black border-2 border-white font-display font-bold text-xs uppercase tracking-wider transition-colors">
+              <span>Apoiar via LivePix</span>
+              <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Bloco de Parceria & Patrocínio (Loja Parceira) -->
+      <div id="partner-tier-container" class="mb-12">
+        <!-- Renderizado via JS a partir de TEAM_CONFIG.support.partnerTier -->
+      </div>
+
+      <!-- Bloco de Transparência: Para onde vai o seu apoio -->
+      <div class="bg-bb-black border-2 border-zinc-800 p-6 sm:p-8">
+        <h4 class="font-display font-bold text-sm sm:text-base text-white uppercase tracking-wider mb-5 flex items-center gap-2">
+          <i class="fa-solid fa-shield-halved"></i>
+          Transparência: Para Onde Vai Cada Apoio
+        </h4>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 text-xs sm:text-sm">
+          <div class="space-y-1.5">
+            <span class="font-display font-bold text-white uppercase block">01. Viagens & Torneios</span>
+            <p class="text-zinc-400 leading-relaxed">
+              Inscrições, passagens ou combustível, hospedagem e alimentação do elenco em eventos como Road to Nationals, Calling e até Worlds Championship — sempre gerando cobertura, análises pós-torneio e vlogs para a comunidade.
+            </p>
+          </div>
+          <div class="space-y-1.5">
+            <span class="font-display font-bold text-white uppercase block">02. Qualidade do Canal</span>
+            <p class="text-zinc-400 leading-relaxed">
+              Melhoria de microfones, câmeras overhead para gravar partidas presenciais na mesa e edição dos episódios.
+            </p>
+          </div>
+          <div class="space-y-1.5">
+            <span class="font-display font-bold text-white uppercase block">03. Comunidade & Sorteios</span>
+            <p class="text-zinc-400 leading-relaxed">
+              Boosters, playmats e cartas promocionais para sortear entre os inscritos e fortalecer novos jogadores.
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER MONOCROMÁTICO BORDAS BRANCAS                                   -->
+  <!-- ===================================================================== -->
+  <footer class="bg-bb-black py-12 text-sm text-zinc-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-zinc-800">
+        
+        <!-- Identidade -->
+        <div class="space-y-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-black border-2 border-white flex flex-col items-center justify-center leading-none p-1">
+              <span class="font-brush text-white text-[9px] -rotate-3">BORDAS</span>
+              <span class="font-brush text-white text-[9px] -rotate-3">BRANCAS</span>
+            </div>
+            <span class="font-brush text-white text-lg tracking-wide bb-text-skew">BORDAS BRANCAS</span>
+          </div>
+          <p class="text-xs leading-relaxed text-zinc-400">
+            Time brasileiro de Flesh and Blood TCG. Competição, criação de conteúdo no YouTube e fortalecimento da comunidade local.
+          </p>
+        </div>
+
+        <!-- Links -->
+        <div>
+          <h4 class="font-display font-bold text-white uppercase text-xs tracking-wider mb-3">Mapa do Site</h4>
+          <ul class="space-y-2 text-xs">
+            <li><a href="#inicio" class="hover:text-white transition-colors">Sobre o Time</a></li>
+            <li><a href="#elenco" class="hover:text-white transition-colors">Elenco (Roster)</a></li>
+            <li><a href="#youtube" class="hover:text-white transition-colors">Vídeos no YouTube</a></li>
+            <li><a href="#analises" class="hover:text-white transition-colors">Artigos & Análises</a></li>
+            <li><a href="#comunidade" class="hover:text-white transition-colors">Espaço dos Jogadores</a></li>
+            <li><a href="#apoiar" class="text-white font-semibold hover:underline transition-colors">Apoiar o Time</a></li>
+          </ul>
+        </div>
+
+        <!-- Redes -->
+        <div>
+          <h4 class="font-display font-bold text-white uppercase text-xs tracking-wider mb-3">Redes Oficiais</h4>
+          <div class="flex items-center gap-3 mb-3">
+            <a id="footer-yt-link" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube"
+               class="w-10 h-10 bg-black border-2 border-white hover:bg-white hover:text-black text-white flex items-center justify-center transition-colors">
+              <i class="fa-brands fa-youtube text-base"></i>
+            </a>
+            <a id="footer-discord-link" href="https://discord.com" target="_blank" rel="noopener noreferrer" aria-label="Discord"
+               class="w-10 h-10 bg-black border-2 border-white hover:bg-white hover:text-black text-white flex items-center justify-center transition-colors">
+              <i class="fa-brands fa-discord text-base"></i>
+            </a>
+            <a id="footer-insta-link" href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+               class="w-10 h-10 bg-black border-2 border-white hover:bg-white hover:text-black text-white flex items-center justify-center transition-colors">
+              <i class="fa-brands fa-instagram text-base"></i>
+            </a>
+          </div>
+          <p class="text-xs text-zinc-500">Parcerias, patrocínios ou convites para eventos: chame no Instagram ou Discord.</p>
+        </div>
+
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+        <p>© 2026 Time Bordas Brancas — Todos os direitos reservados.</p>
+        <p class="text-center sm:text-right">
+          Flesh and Blood™ é marca registrada da Legend Story Studios. Conteúdo independente produzido por fãs.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAIS (LEITURA DE ARTIGO, PLAYER YOUTUBE E CONFIG DE VÍDEO)          -->
+  <!-- ===================================================================== -->
+
+  <!-- Modal Leitura de Artigo -->
+  <div id="article-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
+    <div class="bg-bb-surface border-2 border-white shadow-white-hard max-w-2xl w-full max-h-[85vh] flex flex-col">
+      <div class="flex items-center justify-between p-5 border-b border-zinc-800">
+        <span id="modal-article-tag" class="px-2.5 py-1 bg-white text-black font-display font-bold text-xs uppercase"></span>
+        <button onclick="closeModal('article-modal')" class="w-9 h-9 bg-black border border-white text-white hover:bg-white hover:text-black flex items-center justify-center transition-colors">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="p-6 overflow-y-auto space-y-4">
+        <h3 id="modal-article-title" class="font-display text-xl sm:text-2xl font-bold text-white leading-snug"></h3>
+        <div id="modal-article-meta" class="text-xs text-zinc-400 flex flex-wrap items-center gap-3 pb-3 border-b border-zinc-800"></div>
+        <div id="modal-article-body" class="text-zinc-300 text-sm sm:text-base leading-relaxed space-y-4"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Player YouTube -->
+  <div id="video-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-sm p-4">
+    <div class="bg-bb-surface border-2 border-white shadow-white-hard max-w-4xl w-full overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-zinc-800">
+        <h3 id="modal-video-title" class="font-display font-bold text-white text-sm sm:text-base truncate pr-4">Assistir Vídeo</h3>
+        <button onclick="closeVideoModal()" class="w-9 h-9 bg-black border border-white text-white hover:bg-white hover:text-black flex items-center justify-center shrink-0 transition-colors">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="modal-video-container" class="aspect-video w-full bg-black"></div>
+    </div>
+  </div>
+
+  <!-- Modal Config ID YouTube -->
+  <div id="yt-config-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
+    <div class="bg-bb-surface border-2 border-white shadow-white-hard max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display font-bold text-white text-base uppercase">Testar Vídeo do YouTube</h3>
+        <button onclick="closeModal('yt-config-modal')" class="text-zinc-400 hover:text-white">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <p class="text-xs text-zinc-400 leading-relaxed">
+        Cole o <strong>ID de um vídeo do YouTube</strong> (os 11 caracteres que aparecem depois de <code class="text-white bg-black px-1">v=</code> na URL) para carregar no player principal do time.
+      </p>
+      <input type="text" id="custom-yt-id-input" placeholder="Ex: 0S1r6V8aF8E"
+             class="w-full px-3.5 py-2.5 bg-black border-2 border-zinc-700 focus:border-white text-sm text-white focus:outline-none" />
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeModal('yt-config-modal')" class="px-4 py-2 bg-black border border-zinc-700 text-xs font-display font-bold uppercase text-zinc-300">Cancelar</button>
+        <button onclick="applyCustomYoutubeId()" class="px-4 py-2 bg-white text-black text-xs font-display font-bold uppercase">Aplicar Vídeo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-3 px-4 py-3 bg-white text-black border-2 border-black shadow-white-hard text-xs sm:text-sm font-display font-bold uppercase">
+    <i class="fa-solid fa-check"></i>
+    <span id="toast-message">Ação concluída!</span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: LÓGICA DO TIME, YOUTUBE, ARTIGOS E COMUNIDADE             -->
+  <!-- ===================================================================== -->
+  <script>
+    // Vídeos do Canal Bordas Brancas (Edite os IDs e títulos conforme os episódios do canal)
+    const VIDEOS_DATA = [
+      {
+        id: "0S1r6V8aF8E",
+        title: "Deck Tech Bordas Brancas: Lista Atualizada & Plano de Sideboard para CC",
+        category: "Deck Tech",
+        duration: "21:45",
+        views: "Episódio #14",
+        date: "Recente",
+        thumb: "https://placehold.co/640x360/050505/FFFFFF?text=BORDAS+BRANCAS+%E2%80%A2+DECK+TECH"
+      },
+      {
+        id: "0S1r6V8aF8E",
+        title: "Partida Comentada: Treino Interno do Time — Leitura de Mão e Pitch Stack",
+        category: "Gameplay",
+        duration: "36:12",
+        views: "Episódio #13",
+        date: "Há 1 semana",
+        thumb: "https://placehold.co/640x360/141417/FFFFFF?text=BORDAS+BRANCAS+%E2%80%A2+GAMEPLAY"
+      },
+      {
+        id: "0S1r6V8aF8E",
+        title: "Diário de Torneio: Bastidores do Road to Nationals com o Time Completo",
+        category: "Vlog & Torneios",
+        duration: "18:50",
+        views: "Episódio #12",
+        date: "Há 2 semanas",
+        thumb: "https://placehold.co/640x360/050505/FFFFFF?text=BORDAS+BRANCAS+%E2%80%A2+VLOG+RTN"
+      },
+      {
+        id: "0S1r6V8aF8E",
+        title: "Deck Tech Budget: Como Montar um Deck Competitivo para Armory Sem Gastar Muito",
+        category: "Deck Tech",
+        duration: "19:30",
+        views: "Episódio #11",
+        date: "Há 3 semanas",
+        thumb: "https://placehold.co/640x360/141417/FFFFFF?text=BORDAS+BRANCAS+%E2%80%A2+BUDGET+TECH"
+      },
+      {
+        id: "0S1r6V8aF8E",
+        title: "Respondendo Decks dos Inscritos: Ajustes Finos Antes do Campeonato",
+        category: "Deck Tech",
+        duration: "27:04",
+        views: "Episódio #10",
+        date: "Há 1 mês",
+        thumb: "https://placehold.co/640x360/050505/FFFFFF?text=BORDAS+BRANCAS+%E2%80%A2+DECK+DOCTOR"
+      },
+      {
+        id: "0S1r6V8aF8E",
+        title: "Mesa Redonda: O Que Mudou no Meta Brasileiro Após os Últimos Lançamentos?",
+        category: "Gameplay",
+        duration: "42:18",
+        views: "Episódio #09",
+        date: "Há 1 mês",
+        thumb: "https://placehold.co/640x360/141417/FFFFFF?text=BORDAS+BRANCAS+%E2%80%A2+MESA+REDONDA"
+      }
+    ];
+
+    // Artigos escritos pelos integrantes do Bordas Brancas
+    const ARTICLES_DATA = [
+      {
+        id: 1,
+        tag: "Meta & Sideboard",
+        title: "Como Estruturar Seu Sideboard de 80 Cartas para Torneios Presenciais",
+        summary: "O método que usamos nos treinos do Bordas Brancas para mapear os principais matchups do meta sem perder consistência no deck principal.",
+        author: "Player 01 • Bordas Brancas",
+        readTime: "7 min de leitura",
+        content: [
+          "Um dos erros mais comuns na preparação para torneios de Classic Constructed é tentar colocar respostas isoladas para todos os heróis do formato, acabando com um baralho sem identidade.",
+          "Nos treinos do time Bordas Brancas, dividimos nossos 20 slots extras por função: pacotes de Defense Reactions contra decks agressivos, ferramentas de disrupção de Arsenal contra estratégias de combo e peças de fadiga para partidas longas.",
+          "Antes de qualquer campeonato, anote em um cartão rápido exatamente quais cartas entram e quais saem em cada matchup. Isso economiza minutos preciosos na apresentação do deck e evita erros sob pressão."
+        ]
+      },
+      {
+        id: 2,
+        tag: "Guia de Herói",
+        title: "Gerenciamento de Recursos e Tempo: Quando Bloquear e Quando Segurar a Mão",
+        summary: "Entenda o conceito de valor por carta em Flesh and Blood e saiba identificar o turno exato de virar a chave da defesa para o ataque.",
+        author: "Player 02 • Bordas Brancas",
+        readTime: "6 min de leitura",
+        content: [
+          "Em Flesh and Blood, sua vida também é um recurso. Bloquear todo dano logo nos primeiros turnos frequentemente deixa você sem cartas para pressionar o oponente de volta, entregando o controle da partida.",
+          "Avalie sempre o 'valor de ciclo' da sua mão: se você tem uma mão capaz de gerar 12+ de dano ou aplicar um efeito de hit disruptivo (como descartar carta ou destruir o Arsenal), absorver 4 ou 5 de dano na vida costuma ser a jogada vencedora.",
+          "Guarde seus equipamentos com bloqueio para quebrar turnos explosivos do adversário ou proteger o último ponto de vida decisivo."
+        ]
+      },
+      {
+        id: 3,
+        tag: "Iniciantes",
+        title: "Guia Prático para Seu Primeiro Armory: Etiqueta, Regras e Dicas do Time",
+        summary: "Vai jogar seu primeiro torneio na loja local? Preparamos um checklist direto ao ponto para você aproveitar ao máximo a experiência.",
+        author: "Player 04 • Bordas Brancas",
+        readTime: "5 min de leitura",
+        content: [
+          "Os eventos semanais de Armory são a porta de entrada perfeita para conhecer a comunidade de Flesh and Blood. O ambiente costuma ser muito acolhedor e focado em aprendizado.",
+          "Leve dados para marcar recursos, contadores e vida, além de sleeves em bom estado. Nunca tenha receio de pedir para ler a carta do oponente ou chamar o organizador da loja em caso de dúvida de interação.",
+          "Após a partida, converse com seu adversário sobre quais cartas fizeram diferença — é assim que todo jogador evolui mais rápido."
+        ]
+      }
+    ];
+
+    // Mural Inicial (Com destaque oficial para respostas dos membros do Bordas Brancas)
+    const DEFAULT_POSTS = [
+      {
+        id: 201,
+        author: "Lucas_MechSP",
+        isTeamMember: false,
+        category: "Analisem meu Deck",
+        title: "[Dash I/O] Lista para o Armory de quinta — vale rodar 3 Maximum Velocity?",
+        content: "Salve rapaziada do Bordas Brancas! Montei essa lista aqui no Fabrary: https://fabrary.net/decks — Estou em dúvida se 3 Maximum Velocity trava muito a mão nos turnos iniciais ou se vale manter pela pressão.",
+        likes: 9,
+        liked: false,
+        timestamp: "Hoje, 15:10",
+        comments: [
+          {
+            author: "Player 03 (Bordas Brancas)",
+            isTeamMember: true,
+            text: "Fala Lucas! Nos nossos testes do time, 2 cópias costumam rodar bem mais limpo porque você busca ou encontra no ciclo sem travar mãos de abertura. Vamos comentar sua lista no próximo vídeo!"
+          }
+        ]
+      },
+      {
+        id: 202,
+        author: "Player 01 (Bordas Brancas)",
+        isTeamMember: true,
+        category: "Pergunta para o Time",
+        title: "Tópico Oficial: Qual herói ou matchup vocês querem ver no próximo vídeo do canal?",
+        content: "Estamos gravando a próxima bateria de gameplays comentadas nesta semana. Deixem nos comentários quais heróis vocês querem ver na mesa!",
+        likes: 15,
+        liked: false,
+        timestamp: "Ontem, 20:30",
+        comments: [
+          {
+            author: "Thiago_Guardian",
+            isTeamMember: false,
+            text: "Seria animal ver uma partida comentada de Bravo vs Illusionist explicando o sideboard!"
+          }
+        ]
+      }
+    ];
+
+    let communityPosts = JSON.parse(localStorage.getItem('bordas_brancas_posts')) || DEFAULT_POSTS;
+    let activeVideoFilter = 'todos';
+    let activeArticleFilter = 'todos';
+    let activeCommunityFilter = 'todos';
+
+    // =====================================================================
+    // INICIALIZAÇÃO
+    // =====================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      // Conectar links do TEAM_CONFIG
+      ['header-yt-btn', 'section-yt-btn', 'sidebar-yt-btn', 'footer-yt-link'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.href = TEAM_CONFIG.youtubeChannelUrl;
+      });
+      ['sidebar-discord-btn', 'footer-discord-link'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.href = TEAM_CONFIG.discordInviteUrl;
+      });
+      ['sidebar-insta-btn', 'footer-insta-link'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.href = TEAM_CONFIG.instagramUrl;
+      });
+
+      // Conectar dados da seção Apoiar
+      if (TEAM_CONFIG.support) {
+        const pixInput = document.getElementById('pix-key-field');
+        const pixReceiver = document.getElementById('pix-receiver-label');
+        const livepixBtn = document.getElementById('livepix-support-btn');
+        if (pixInput) pixInput.value = TEAM_CONFIG.support.pixKey;
+        if (pixReceiver) pixReceiver.textContent = TEAM_CONFIG.support.pixReceiverName;
+        if (livepixBtn) livepixBtn.href = TEAM_CONFIG.support.livepixUrl;
+      }
+
+      updateHeroThumbnail(TEAM_CONFIG.youtubeFeaturedVideoId);
+
+      renderRoster();
+      renderVideos();
+      renderArticles();
+      renderCommunityPosts();
+      renderPartnerTier();
+      setupEventListeners();
+    });
+
+    function setupEventListeners() {
+      // Menu Mobile
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      // Filtros de Vídeos
+      document.querySelectorAll('.video-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.video-filter-btn').forEach(b => {
+            b.className = 'video-filter-btn px-4 py-2 font-display font-bold text-xs uppercase tracking-wider bg-black text-zinc-300 border-2 border-zinc-700 hover:border-white transition-all';
+          });
+          btn.className = 'video-filter-btn active px-4 py-2 font-display font-bold text-xs uppercase tracking-wider bg-white text-black border-2 border-white transition-all';
+          activeVideoFilter = btn.dataset.filter;
+          renderVideos();
+        });
+      });
+
+      // Filtros de Artigos
+      document.querySelectorAll('.article-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.article-filter-btn').forEach(b => {
+            b.className = 'article-filter-btn px-4 py-2 font-display font-bold text-xs uppercase tracking-wider bg-black text-zinc-300 border-2 border-zinc-700 hover:border-white transition-all';
+          });
+          btn.className = 'article-filter-btn active px-4 py-2 font-display font-bold text-xs uppercase tracking-wider bg-white text-black border-2 border-white transition-all';
+          activeArticleFilter = btn.dataset.tag;
+          renderArticles();
+        });
+      });
+
+      // Filtros da Comunidade
+      document.querySelectorAll('.comm-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.comm-filter-btn').forEach(b => {
+            b.className = 'comm-filter-btn px-3.5 py-1.5 font-display font-bold text-xs uppercase bg-black text-zinc-400 border border-zinc-700 hover:border-white hover:text-white';
+          });
+          btn.className = 'comm-filter-btn active px-3.5 py-1.5 font-display font-bold text-xs uppercase bg-white text-black border border-white';
+          activeCommunityFilter = btn.dataset.cat;
+          renderCommunityPosts();
+        });
+      });
+
+      // Envio de Novo Post na Comunidade
+      document.getElementById('new-post-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const author = document.getElementById('post-author').value.trim();
+        const category = document.getElementById('post-category').value;
+        const title = document.getElementById('post-title').value.trim();
+        const content = document.getElementById('post-content').value.trim();
+        const isTeamMember = document.getElementById('post-as-team').checked;
+
+        if (!author || !title || !content) return;
+
+        communityPosts.unshift({
+          id: Date.now(),
+          author,
+          isTeamMember,
+          category,
+          title,
+          content,
+          likes: 1,
+          liked: true,
+          timestamp: 'Agora mesmo',
+          comments: []
+        });
+
+        savePosts();
+        renderCommunityPosts();
+        e.target.reset();
+        showToast('Mensagem enviada para o mural do time!');
+      });
+    }
+
+    // =====================================================================
+    // RENDERIZAÇÃO DO ELENCO (ROSTER)
+    // =====================================================================
+    function renderRoster() {
+      const grid = document.getElementById('roster-grid');
+      grid.innerHTML = TEAM_CONFIG.roster.map((member, index) => `
+        <div class="bg-bb-black bb-frame p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <!-- Topo com Avatar Monocromático + Número -->
+            <div class="flex items-center justify-between">
+              <div class="w-12 h-12 bg-white text-black font-brush text-lg flex items-center justify-center border-2 border-white">
+                ${member.nick.substring(0, 2).toUpperCase()}
+              </div>
+              <span class="font-display font-bold text-xs text-zinc-500 uppercase tracking-widest">
+                #0${index + 1}
+              </span>
+            </div>
+
+            <div>
+              <h3 class="font-display font-bold text-lg text-white uppercase tracking-wide">${escapeHtml(member.nick)}</h3>
+              <span class="text-xs font-semibold text-zinc-400 block">${escapeHtml(member.role)}</span>
+            </div>
+
+            <!-- Heróis Principais -->
+            <div class="pt-1">
+              <span class="text-[10px] font-display font-bold uppercase tracking-wider text-zinc-500 block mb-1.5">Heróis Principais</span>
+              <div class="flex flex-wrap gap-1.5">
+                ${member.mainHeroes.map(hero => `
+                  <span class="px-2 py-0.5 bg-bb-surface border border-white text-white text-[11px] font-display font-bold uppercase">
+                    ${escapeHtml(hero)}
+                  </span>
+                `).join('')}
+              </div>
+            </div>
+
+            <p class="text-xs text-zinc-300 leading-relaxed pt-1">
+              ${escapeHtml(member.bio)}
+            </p>
+          </div>
+
+          <div class="pt-3 border-t border-zinc-800 space-y-1">
+            <span class="text-[11px] text-zinc-400 block"><strong class="text-white">Estilo:</strong> ${escapeHtml(member.playstyle)}</span>
+            <span class="text-[11px] text-zinc-400 block"><i class="fa-solid fa-trophy text-white mr-1"></i> ${escapeHtml(member.achievements)}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =====================================================================
+    // YOUTUBE
+    // =====================================================================
+    function updateHeroThumbnail(videoId) {
+      const thumbEl = document.getElementById('hero-thumb');
+      if (videoId && videoId.length >= 8) {
+        thumbEl.src = `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`;
+        thumbEl.onerror = () => {
+          thumbEl.src = "https://placehold.co/1280x720/050505/FFFFFF?text=BORDAS+BRANCAS+%E2%80%A2+ULTIMO+VIDEO";
+        };
+      }
+    }
+
+    function playHeroVideo() {
+      const wrapper = document.getElementById('hero-video-wrapper');
+      const vid = TEAM_CONFIG.youtubeFeaturedVideoId;
+      wrapper.innerHTML = `
+        <iframe class="w-full h-full"
+                src="https://www.youtube.com/embed/${vid}?autoplay=1&rel=0"
+                title="Vídeo Bordas Brancas"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen></iframe>
+      `;
+    }
+
+    function renderVideos() {
+      const grid = document.getElementById('videos-grid');
+      const filtered = activeVideoFilter === 'todos'
+        ? VIDEOS_DATA
+        : VIDEOS_DATA.filter(v => v.category === activeVideoFilter);
+
+      grid.innerHTML = filtered.map(video => `
+        <article class="bg-bb-surface bb-frame overflow-hidden flex flex-col group">
+          <div class="relative aspect-video bg-black border-b-2 border-white overflow-hidden cursor-pointer"
+               onclick="openVideoModal('${video.id}', '${video.title.replace(/'/g, "\\'")}')">
+            <img src="${video.thumb}" alt="${video.title}"
+                 class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-300" />
+            <div class="absolute inset-0 bg-black/25 group-hover:bg-black/10 transition-colors flex items-center justify-center">
+              <div class="w-12 h-12 bg-white text-black border-2 border-black flex items-center justify-center shadow-white-hard-sm group-hover:scale-110 transition-transform">
+                <i class="fa-solid fa-play ml-0.5"></i>
+              </div>
+            </div>
+            <span class="absolute bottom-2 right-2 px-2 py-0.5 bg-black border border-white text-white text-[11px] font-display font-bold">
+              ${video.duration}
+            </span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
+            <div>
+              <span class="inline-block px-2 py-0.5 bg-white text-black text-[10px] font-display font-bold uppercase tracking-wider mb-2">
+                ${video.category}
+              </span>
+              <h3 class="text-white font-display font-bold text-base leading-snug group-hover:underline cursor-pointer"
+                  onclick="openVideoModal('${video.id}', '${video.title.replace(/'/g, "\\'")}')">
+                ${video.title}
+              </h3>
+            </div>
+            <div class="flex items-center justify-between text-xs text-zinc-400 pt-2 border-t border-zinc-800">
+              <span>${video.views}</span>
+              <span>${video.date}</span>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openVideoModal(videoId, title) {
+      const modal = document.getElementById('video-modal');
+      document.getElementById('modal-video-title').textContent = title;
+      document.getElementById('modal-video-container').innerHTML = `
+        <iframe class="w-full h-full"
+                src="https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0"
+                title="${title}"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen></iframe>
+      `;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeVideoModal() {
+      document.getElementById('modal-video-container').innerHTML = '';
+      closeModal('video-modal');
+    }
+
+    function openYoutubeConfigModal() {
+      const modal = document.getElementById('yt-config-modal');
+      document.getElementById('custom-yt-id-input').value = TEAM_CONFIG.youtubeFeaturedVideoId;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function applyCustomYoutubeId() {
+      const input = document.getElementById('custom-yt-id-input').value.trim();
+      if (!input) return;
+      TEAM_CONFIG.youtubeFeaturedVideoId = input;
+      updateHeroThumbnail(input);
+      closeModal('yt-config-modal');
+      showToast('Vídeo atualizado no player principal!');
+    }
+
+    // =====================================================================
+    // ARTIGOS DO TIME
+    // =====================================================================
+    function renderArticles() {
+      const grid = document.getElementById('articles-grid');
+      const filtered = activeArticleFilter === 'todos'
+        ? ARTICLES_DATA
+        : ARTICLES_DATA.filter(a => a.tag === activeArticleFilter);
+
+      grid.innerHTML = filtered.map(article => `
+        <article class="bg-bb-black bb-frame p-6 flex flex-col justify-between">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 bg-white text-black font-display font-bold text-[11px] uppercase">
+                ${article.tag}
+              </span>
+              <span class="text-xs text-zinc-500">${article.readTime}</span>
+            </div>
+            <h3 class="font-display text-lg font-bold text-white leading-snug">
+              ${article.title}
+            </h3>
+            <p class="text-zinc-400 text-sm leading-relaxed">
+              ${article.summary}
+            </p>
+          </div>
+
+          <div class="pt-5 mt-5 border-t border-zinc-800 flex items-center justify-between">
+            <span class="text-xs font-semibold text-zinc-300">${article.author}</span>
+            <button onclick="openArticleModal(${article.id})"
+                    class="inline-flex items-center gap-1.5 text-xs font-display font-bold uppercase text-white hover:underline">
+              Ler <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openArticleModal(articleId) {
+      const article = ARTICLES_DATA.find(a => a.id === articleId);
+      if (!article) return;
+
+      document.getElementById('modal-article-tag').textContent = article.tag;
+      document.getElementById('modal-article-title').textContent = article.title;
+      document.getElementById('modal-article-meta').innerHTML = `
+        <span class="text-white font-semibold"><i class="fa-solid fa-pen-nib mr-1"></i> ${article.author}</span>
+        <span>•</span>
+        <span><i class="fa-regular fa-clock mr-1"></i> ${article.readTime}</span>
+      `;
+      document.getElementById('modal-article-body').innerHTML = article.content
+        .map(p => `<p>${p}</p>`)
+        .join('');
+
+      const modal = document.getElementById('article-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    // =====================================================================
+    // INTERAÇÃO TIME X COMUNIDADE
+    // =====================================================================
+    function renderCommunityPosts() {
+      const list = document.getElementById('community-posts-list');
+      const filtered = activeCommunityFilter === 'todos'
+        ? communityPosts
+        : communityPosts.filter(p => p.category === activeCommunityFilter);
+
+      document.getElementById('posts-count').textContent = `${filtered.length} publicação(ões)`;
+
+      list.innerHTML = filtered.map(post => `
+        <div class="bg-bb-surface ${post.isTeamMember ? 'bb-frame' : 'border-2 border-zinc-700'} p-5 sm:p-6 space-y-4">
+          <!-- Cabeçalho -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 ${post.isTeamMember ? 'bg-white text-black' : 'bg-black text-white border border-white'} font-brush text-xs flex items-center justify-center">
+                ${post.author.substring(0, 2).toUpperCase()}
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-white font-display font-bold text-sm leading-none">${escapeHtml(post.author)}</span>
+                  ${post.isTeamMember ? `
+                    <span class="px-2 py-0.5 bg-white text-black font-display font-bold text-[10px] uppercase tracking-wider">
+                      MEMBRO BORDAS BRANCAS
+                    </span>
+                  ` : ''}
+                </div>
+                <span class="text-[11px] text-zinc-500 block mt-1">${post.timestamp}</span>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 bg-black border border-zinc-600 text-white font-display font-bold text-[11px] uppercase">
+              ${escapeHtml(post.category)}
+            </span>
+          </div>
+
+          <!-- Conteúdo -->
+          <div>
+            <h4 class="font-display font-bold text-white text-base sm:text-lg mb-1.5">${escapeHtml(post.title)}</h4>
+            <p class="text-zinc-300 text-sm leading-relaxed whitespace-pre-line">${formatLinks(escapeHtml(post.content))}</p>
+          </div>
+
+          <!-- Ações -->
+          <div class="flex items-center gap-4 pt-2 border-t border-zinc-800 text-xs">
+            <button onclick="toggleLike(${post.id})"
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 font-display font-bold uppercase ${post.liked ? 'bg-white text-black border border-white' : 'bg-black text-zinc-300 border border-zinc-700 hover:border-white'} transition-colors">
+              <i class="fa-solid fa-thumbs-up"></i>
+              <span>${post.likes}</span>
+            </button>
+            <span class="text-zinc-400 font-display font-bold uppercase">
+              <i class="fa-regular fa-comment mr-1 text-white"></i> ${post.comments.length} resposta(s)
+            </span>
+          </div>
+
+          <!-- Respostas -->
+          ${post.comments.length > 0 ? `
+            <div class="space-y-2.5 pl-3 sm:pl-4 border-l-2 border-white">
+              ${post.comments.map(c => `
+                <div class="${c.isTeamMember ? 'bg-black border border-white' : 'bg-black/70 border border-zinc-800'} p-3 text-xs space-y-1">
+                  <div class="flex items-center gap-2">
+                    <span class="font-display font-bold text-white">${escapeHtml(c.author)}</span>
+                    ${c.isTeamMember ? `<span class="px-1.5 py-0.2 bg-white text-black font-display font-bold text-[9px] uppercase">TIME</span>` : ''}
+                  </div>
+                  <p class="text-zinc-300">${escapeHtml(c.text)}</p>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+
+          <!-- Formulário de Resposta -->
+          <form onsubmit="addComment(event, ${post.id})" class="space-y-2 pt-1">
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input type="text" name="commentAuthor" required placeholder="Seu nome"
+                     class="sm:w-40 px-3 py-2 bg-black border border-zinc-700 focus:border-white text-xs text-white focus:outline-none" />
+              <input type="text" name="commentText" required placeholder="Responder ou comentar..."
+                     class="flex-1 px-3 py-2 bg-black border border-zinc-700 focus:border-white text-xs text-white focus:outline-none" />
+              <button type="submit"
+                      class="px-4 py-2 bg-white hover:bg-zinc-200 text-black font-display font-bold text-xs uppercase transition-colors">
+                Responder
+              </button>
+            </div>
+            <label class="inline-flex items-center gap-1.5 text-[11px] text-zinc-400 cursor-pointer select-none">
+              <input type="checkbox" name="commentAsTeam" class="accent-white" />
+              <span>Responder com selo <strong>TIME</strong></span>
+            </label>
+          </form>
+        </div>
+      `).join('');
+    }
+
+    function toggleLike(postId) {
+      const post = communityPosts.find(p => p.id === postId);
+      if (!post) return;
+      post.liked = !post.liked;
+      post.likes += post.liked ? 1 : -1;
+      savePosts();
+      renderCommunityPosts();
+    }
+
+    function addComment(event, postId) {
+      event.preventDefault();
+      const form = event.target;
+      const author = form.commentAuthor.value.trim();
+      const text = form.commentText.value.trim();
+      const isTeamMember = form.commentAsTeam.checked;
+      if (!author || !text) return;
+
+      const post = communityPosts.find(p => p.id === postId);
+      if (!post) return;
+
+      post.comments.push({ author, text, isTeamMember });
+      savePosts();
+      renderCommunityPosts();
+      showToast('Resposta publicada!');
+    }
+
+    function savePosts() {
+      localStorage.setItem('bordas_brancas_posts', JSON.stringify(communityPosts));
+    }
+
+    // =====================================================================
+    // RENDERIZAÇÃO E AÇÕES DA ABA APOIAR
+    // =====================================================================
+    function renderPartnerTier() {
+      const container = document.getElementById('partner-tier-container');
+      if (!container || !TEAM_CONFIG.support || !TEAM_CONFIG.support.partnerTier) return;
+
+      const partner = TEAM_CONFIG.support.partnerTier;
+      const contactUrl = TEAM_CONFIG.support.partnerContactUrl || TEAM_CONFIG.instagramUrl || '#apoiar';
+
+      container.innerHTML = `
+        <div class="bg-bb-black bb-frame p-6 sm:p-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-8 space-y-4">
+              <div class="inline-flex items-center gap-2 px-2.5 py-1 bg-white text-black font-display font-bold text-[10px] uppercase tracking-wider">
+                <i class="fa-solid fa-handshake"></i> ${escapeHtml(partner.badge)}
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-xl sm:text-2xl text-white uppercase">${escapeHtml(partner.name)}</h3>
+                <p class="text-xs sm:text-sm text-zinc-400 mt-1">${escapeHtml(partner.subtitle)} — Quer vincular sua loja de TCG ou marca ao elenco Bordas Brancas?</p>
+              </div>
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs sm:text-sm text-zinc-300">
+                ${partner.perks.map(perk => `
+                  <li class="flex items-start gap-2.5">
+                    <i class="fa-solid fa-check text-white mt-1 shrink-0"></i>
+                    <span>${escapeHtml(perk)}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+
+            <div class="lg:col-span-4 bg-bb-surface border-2 border-zinc-700 p-5 sm:p-6 flex flex-col justify-between space-y-4">
+              <div>
+                <span class="text-[11px] font-display font-bold uppercase tracking-wider text-zinc-400 block">Propostas & Eventos</span>
+                <p class="font-brush text-2xl text-white mt-1 bb-text-skew">Sob Consulta</p>
+                <p class="text-xs text-zinc-400 mt-2 leading-relaxed">
+                  Entre em contato direto com os capitães do time para alinhar formatos de divulgação e presença em torneios.
+                </p>
+              </div>
+              <a href="${contactUrl}" target="_blank" rel="noopener noreferrer"
+                 class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 bg-white hover:bg-zinc-200 text-black border-2 border-white shadow-white-hard-sm font-display font-bold text-xs uppercase tracking-wider transition-colors">
+                <span>${escapeHtml(partner.ctaText)}</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function copyPixKey() {
+      const pixInput = document.getElementById('pix-key-field');
+      const btnText = document.getElementById('copy-pix-text');
+      if (!pixInput) return;
+
+      pixInput.select();
+      pixInput.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        if (btnText) btnText.textContent = 'Chave Copiada!';
+        showToast('Chave Pix copiada para a área de transferência!');
+        setTimeout(() => {
+          if (btnText) btnText.textContent = 'Copiar Chave Pix';
+        }, 2800);
+      } catch (err) {
+        showToast('Selecione e copie a chave Pix acima.');
+      }
+    }
+
+    // =====================================================================
+    // UTILITÁRIOS
+    // =====================================================================
+    function closeModal(modalId) {
+      const modal = document.getElementById(modalId);
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3200);
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function formatLinks(text) {
+      const urlRegex = /(https?:\/\/[^\s]+)/g;
+      return text.replace(urlRegex, '<a href="$1" target="_blank" rel="noopener noreferrer" class="text-white underline hover:text-zinc-300">$1</a>');
+    }
+  </script>
+</body>
+</html>
