@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BORDAS BRANCAS — Time Competitivo & Conteúdo de Flesh and Blood</title>
+  <!-- Favicon (ícone da aba do navegador) -->
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Permanent Marker (estética brush fiel à logo), Space Grotesk e Inter -->
@@ -111,6 +114,46 @@
         { name: "Gabrielzinho", photo: "https://cdn.imgup.com.br/78zkqm6yZt9VmNYQG2cIZQ.webp", favoriteHero: "Prism", playstyle: "Algo que pareça desonesto" },
         { name: "Pedro Afonso", photo: "https://cdn.imgup.com.br/r6a6yOtUn189hO8L66SEkB.webp", favoriteHero: "Dash I/O", playstyle: "Aggro" },
         { name: "Lucas Buccos", photo: "https://cdn.imgup.com.br/xSriEpf9phpZY1whhgNYBa.webp", favoriteHero: "Bravo", playstyle: "Quem Brincou, Brincou" }
+      ],
+
+      // PRÓXIMOS 4 TORNEIOS / EVENTOS (EDITE AQUI FACILMENTE)
+      events: [
+        {
+          date: "13 DEZ",
+          year: "2026",
+          name: "Circuito Liga FAB",
+          format: "Classic Constructed (CC)",
+          location: "São paulo • SP",
+          status: "Confirmado",
+          url: "https://www.circuitoligafab.com.br/home"
+        },
+        {
+          date: "02 JAN",
+          year: "2027",
+          name: "Road to Nationals",
+          format: "Classic Constructed (CC)",
+          location: "Rio de Janeiro • RJ",
+          status: "Confirmado",
+          url: "https://www.brandaocardgame.com.br/?view=ecom/home"
+        },
+        {
+          date: "09 JAN",
+          year: "2027",
+          name: "Road to Nationals",
+          format: "Classic Constructed (CC)",
+          location: "Rio de Janeiro • RJ",
+          status: "Confirmado",
+          url: "https://www.becohorizontal.com.br/?view=ecom/home"
+        },
+        {
+          date: "10 JAN",
+          year: "2027",
+          name: "Road to Nationals",
+          format: "Classic Constructed (CC)",
+          location: "Taubaté • SP",
+          status: "Confirmado",
+          url: "https://www.legendsgs.com.br/?view=ecom/home"
+        }
       ]
     };
   </script>
@@ -139,6 +182,7 @@
         <nav class="hidden lg:flex items-center gap-6 text-xs font-display font-bold uppercase tracking-wider text-zinc-300">
           <a href="#inicio" class="hover:text-white transition-colors">O Time</a>
           <a href="#elenco" class="hover:text-white transition-colors">Elenco</a>
+          <a href="#torneios" class="hover:text-white transition-colors">Torneios</a>
           <a href="#youtube" class="hover:text-white transition-colors">YouTube</a>
           <a href="#comunidade" class="hover:text-white transition-colors">Fale com o Time</a>
           <a href="#apoiar" class="px-3 py-1.5 bg-black border-2 border-white text-white hover:bg-white hover:text-black transition-colors">
@@ -164,6 +208,7 @@
     <div id="mobile-menu" class="hidden lg:hidden bg-bb-surface border-b-2 border-white px-4 pt-3 pb-5 space-y-2">
       <a href="#inicio" class="mobile-nav-link block px-3 py-2.5 font-display font-bold text-xs uppercase tracking-wider text-white hover:bg-white hover:text-black">O Time</a>
       <a href="#elenco" class="mobile-nav-link block px-3 py-2.5 font-display font-bold text-xs uppercase tracking-wider text-white hover:bg-white hover:text-black">Elenco (Roster)</a>
+      <a href="#torneios" class="mobile-nav-link block px-3 py-2.5 font-display font-bold text-xs uppercase tracking-wider text-white hover:bg-white hover:text-black">Torneios & Eventos</a>
       <a href="#youtube" class="mobile-nav-link block px-3 py-2.5 font-display font-bold text-xs uppercase tracking-wider text-white hover:bg-white hover:text-black">YouTube do Time</a>
       <a href="#comunidade" class="mobile-nav-link block px-3 py-2.5 font-display font-bold text-xs uppercase tracking-wider text-white hover:bg-white hover:text-black">Fale com o Time</a>
       <a href="#apoiar" class="mobile-nav-link block px-3 py-2.5 font-display font-bold text-xs uppercase tracking-wider bg-white text-black">
@@ -306,29 +351,29 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- SEÇÃO: INTEGRAÇÃO COM O YOUTUBE DO TIME                               -->
+  <!-- SEÇÃO: AGENDA — PRÓXIMOS 4 TORNEIOS / EVENTOS                         -->
   <!-- ===================================================================== -->
-  <section id="youtube" class="py-14 sm:py-20 bg-bb-black border-b-2 border-white">
+  <section id="torneios" class="py-14 sm:py-20 bg-bb-black border-b-2 border-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="mb-8">
-        <span class="font-display font-bold text-xs uppercase tracking-[0.2em] text-zinc-400">Conteúdo Audiovisual</span>
-        <h2 class="font-brush text-2xl sm:text-4xl text-white mt-1 bb-text-skew">CANAL BORDAS BRANCAS</h2>
-        <p class="text-zinc-400 text-sm mt-1">Deck techs comentados, vlogs de campeonatos, partidas narradas e papo reto sobre o jogo.</p>
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="font-display font-bold text-xs uppercase tracking-[0.2em] text-zinc-400">Agenda Competitiva</span>
+          <h2 class="font-brush text-2xl sm:text-4xl text-white mt-1 bb-text-skew">PRÓXIMOS TORNEIOS & EVENTOS</h2>
+          <p class="text-zinc-400 text-sm mt-1">Onde encontrar o Bordas Brancas nas mesas nos próximos campeonatos.</p>
+        </div>
+        <span class="text-xs font-display font-bold uppercase tracking-wider px-3 py-1.5 bg-bb-surface border border-white text-white self-start md:self-auto">
+          <i class="fa-solid fa-calendar-days mr-1.5"></i> Próximas 4 Datas
+        </span>
       </div>
 
-      <div class="bg-bb-surface bb-frame p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div class="flex items-center gap-4 text-center sm:text-left">
-          <div class="w-12 h-12 bg-black border-2 border-white flex items-center justify-center text-bb-red shrink-0 mx-auto sm:mx-0">
-            <i class="fa-brands fa-youtube text-2xl"></i>
-          </div>
-          <div>
-            <h3 class="font-display font-bold text-white text-base sm:text-lg uppercase">Acompanhe o Time no YouTube</h3>
-            <p class="text-zinc-400 text-xs sm:text-sm">Inscreva-se para fortalecer a cena brasileira de Flesh and Blood e não perder os próximos vídeos.</p>
-          </div>
-        </div>
-        <a id="section-yt-btn" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer"
-           class="px-6 py-3 bg-white hover:bg-zinc-200 text-black font-display font-bold text-xs uppercase tracking-wider border-2 border-white shrink-0 transition-colors">
-          Inscrever-se Agora
+      <div id="events-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SEÇÃO: INTEGRAÇÃO COM O YOUTUBE DO TIME                               -->
+  <!-- ===================================================================== -->
+  <section id="youtube" class="py-14 sm:py-20 bg-bb-surface border-b-2 border-white">
         </a>
       </div>
     </div>
@@ -610,6 +655,7 @@
       setupHeroYoutubeLink(TEAM_CONFIG.youtubeFeaturedVideoId, TEAM_CONFIG.youtubeFeaturedThumb);
 
       renderRoster();
+      renderEvents();
       renderPartnerTier();
       setupEventListeners();
 
@@ -689,6 +735,58 @@
                 <span class="text-zinc-300">${safeStyle}</span>
               </div>
             </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderEvents() {
+      const grid = document.getElementById('events-grid');
+      if (!grid || !Array.isArray(TEAM_CONFIG.events)) return;
+
+      grid.innerHTML = TEAM_CONFIG.events.slice(0, 4).map((ev) => {
+        const safeDate = escapeHtml(ev.date || 'A DEFINIR');
+        const safeYear = escapeHtml(ev.year || '');
+        const safeName = escapeHtml(ev.name || 'Torneio de Flesh and Blood');
+        const safeFormat = escapeHtml(ev.format || 'Classic Constructed');
+        const safeLocation = escapeHtml(ev.location || 'Brasil');
+        const safeStatus = escapeHtml(ev.status || 'Confirmado');
+        const safeUrl = ev.url ? escapeHtml(ev.url.trim()) : '';
+
+        return `
+          <div class="bg-bb-surface bb-frame p-5 sm:p-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-5">
+            <div class="flex items-start sm:items-center gap-4">
+              <div class="w-20 h-20 bg-black border-2 border-white flex flex-col items-center justify-center text-center shrink-0 p-2 shadow-white-hard-sm">
+                <span class="font-brush text-white text-sm sm:text-base leading-tight">${safeDate}</span>
+                ${safeYear ? `<span class="text-[10px] font-display font-bold uppercase tracking-widest text-zinc-400 mt-0.5">${safeYear}</span>` : ''}
+              </div>
+
+              <div class="space-y-1.5 min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2 py-0.5 bg-white text-black font-display font-bold text-[10px] uppercase tracking-wider">
+                    ${safeStatus}
+                  </span>
+                  <span class="text-xs font-display font-bold uppercase tracking-wider text-zinc-400">
+                    ${safeFormat}
+                  </span>
+                </div>
+                <h3 class="font-display font-bold text-base sm:text-lg text-white uppercase leading-snug">
+                  ${safeName}
+                </h3>
+                <p class="text-xs text-zinc-400 flex items-center gap-1.5">
+                  <i class="fa-solid fa-location-dot text-white"></i>
+                  <span>${safeLocation}</span>
+                </p>
+              </div>
+            </div>
+
+            ${safeUrl ? `
+              <a href="${safeUrl}" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-black hover:bg-white text-white hover:text-black font-display font-bold text-xs uppercase tracking-wider border-2 border-white transition-colors shrink-0">
+                <span>Detalhes</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </a>
+            ` : ''}
           </div>
         `;
       }).join('');
