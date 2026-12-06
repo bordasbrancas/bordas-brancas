@@ -183,6 +183,7 @@
           <a href="#inicio" class="hover:text-white transition-colors">O Time</a>
           <a href="#elenco" class="hover:text-white transition-colors">Elenco</a>
           <a href="#torneios" class="hover:text-white transition-colors">Torneios</a>
+          <a href="#calculadora" class="hover:text-white transition-colors">Calculadora</a>
           <a href="#youtube" class="hover:text-white transition-colors">YouTube</a>
           <a href="#comunidade" class="hover:text-white transition-colors">Fale com o Time</a>
           <a href="#apoiar" class="px-3 py-1.5 bg-black border-2 border-white text-white hover:bg-white hover:text-black transition-colors">
@@ -209,6 +210,7 @@
       <a href="#inicio" class="mobile-nav-link block px-3 py-2.5 font-display font-bold text-xs uppercase tracking-wider text-white hover:bg-white hover:text-black">O Time</a>
       <a href="#elenco" class="mobile-nav-link block px-3 py-2.5 font-display font-bold text-xs uppercase tracking-wider text-white hover:bg-white hover:text-black">Elenco (Roster)</a>
       <a href="#torneios" class="mobile-nav-link block px-3 py-2.5 font-display font-bold text-xs uppercase tracking-wider text-white hover:bg-white hover:text-black">Torneios & Eventos</a>
+      <a href="#calculadora" class="mobile-nav-link block px-3 py-2.5 font-display font-bold text-xs uppercase tracking-wider text-white hover:bg-white hover:text-black">Calculadora de Probabilidade</a>
       <a href="#youtube" class="mobile-nav-link block px-3 py-2.5 font-display font-bold text-xs uppercase tracking-wider text-white hover:bg-white hover:text-black">YouTube do Time</a>
       <a href="#comunidade" class="mobile-nav-link block px-3 py-2.5 font-display font-bold text-xs uppercase tracking-wider text-white hover:bg-white hover:text-black">Fale com o Time</a>
       <a href="#apoiar" class="mobile-nav-link block px-3 py-2.5 font-display font-bold text-xs uppercase tracking-wider bg-white text-black">
@@ -371,9 +373,208 @@
   </section>
 
   <!-- ===================================================================== -->
+  <!-- SEÇÃO: CALCULADORA DE PROBABILIDADE NA MÃO (HIPERGEOMÉTRICA)          -->
+  <!-- ===================================================================== -->
+  <section id="calculadora" class="py-14 sm:py-20 bg-bb-surface border-b-2 border-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="font-display font-bold text-xs uppercase tracking-[0.2em] text-zinc-400">Ferramenta de Deckbuilding</span>
+          <h2 class="font-brush text-2xl sm:text-4xl text-white mt-1 bb-text-skew">CALCULADORA DE PROBABILIDADE</h2>
+          <p class="text-zinc-400 text-sm mt-1">Calcule a chance de comprar suas cartas-chave na mão inicial ou na compra de turno.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="applyCalcPreset(60, 3, 4, 1)"
+                  class="px-3 py-1.5 bg-bb-black hover:bg-white text-white hover:text-black font-display font-bold text-xs uppercase tracking-wider border border-white transition-colors">
+            CC (60 / Mão 4)
+          </button>
+          <button type="button" onclick="applyCalcPreset(40, 2, 4, 1)"
+                  class="px-3 py-1.5 bg-bb-black hover:bg-white text-white hover:text-black font-display font-bold text-xs uppercase tracking-wider border border-white transition-colors">
+            SAGE (40 / Mão 4)
+          </button>
+          <button type="button" onclick="applyCalcPreset(60, 9, 4, 1)"
+                  class="px-3 py-1.5 bg-bb-black hover:bg-white text-white hover:text-black font-display font-bold text-xs uppercase tracking-wider border border-white transition-colors">
+            Ciclo de Cor (9 cópias)
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-bb-black bb-frame p-6 sm:p-8 lg:p-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+
+          <!-- Controles (- / Número / +) -->
+          <div class="lg:col-span-5 space-y-5">
+            <div>
+              <label for="calc-deck-size" class="block font-display font-bold text-xs uppercase tracking-wider text-zinc-300 mb-2">
+                Tamanho do deck
+              </label>
+              <div class="inline-flex items-stretch bg-bb-surface border-2 border-white">
+                <button type="button" onclick="stepCalcField('calc-deck-size', -1)" aria-label="Diminuir tamanho do deck"
+                        class="w-12 h-11 flex items-center justify-center text-white hover:bg-white hover:text-black font-bold text-lg transition-colors">
+                  &minus;
+                </button>
+                <input id="calc-deck-size" type="number" min="1" max="500" value="60"
+                       oninput="updateHandCalculator()"
+                       class="w-20 h-11 bg-bb-elevated text-center font-display font-bold text-base text-white border-x-2 border-white focus:outline-none" />
+                <button type="button" onclick="stepCalcField('calc-deck-size', 1)" aria-label="Aumentar tamanho do deck"
+                        class="w-12 h-11 flex items-center justify-center text-white hover:bg-white hover:text-black font-bold text-lg transition-colors">
+                  +
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label for="calc-copies" class="block font-display font-bold text-xs uppercase tracking-wider text-zinc-300 mb-2">
+                Cópias no deck
+              </label>
+              <div class="inline-flex items-stretch bg-bb-surface border-2 border-white">
+                <button type="button" onclick="stepCalcField('calc-copies', -1)" aria-label="Diminuir cópias no deck"
+                        class="w-12 h-11 flex items-center justify-center text-white hover:bg-white hover:text-black font-bold text-lg transition-colors">
+                  &minus;
+                </button>
+                <input id="calc-copies" type="number" min="0" max="500" value="3"
+                       oninput="updateHandCalculator()"
+                       class="w-20 h-11 bg-bb-elevated text-center font-display font-bold text-base text-white border-x-2 border-white focus:outline-none" />
+                <button type="button" onclick="stepCalcField('calc-copies', 1)" aria-label="Aumentar cópias no deck"
+                        class="w-12 h-11 flex items-center justify-center text-white hover:bg-white hover:text-black font-bold text-lg transition-colors">
+                  +
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label for="calc-hand-size" class="block font-display font-bold text-xs uppercase tracking-wider text-zinc-300 mb-2">
+                Cartas na mão
+              </label>
+              <div class="inline-flex items-stretch bg-bb-surface border-2 border-white">
+                <button type="button" onclick="stepCalcField('calc-hand-size', -1)" aria-label="Diminuir cartas na mão"
+                        class="w-12 h-11 flex items-center justify-center text-white hover:bg-white hover:text-black font-bold text-lg transition-colors">
+                  &minus;
+                </button>
+                <input id="calc-hand-size" type="number" min="1" max="500" value="4"
+                       oninput="updateHandCalculator()"
+                       class="w-20 h-11 bg-bb-elevated text-center font-display font-bold text-base text-white border-x-2 border-white focus:outline-none" />
+                <button type="button" onclick="stepCalcField('calc-hand-size', 1)" aria-label="Aumentar cartas na mão"
+                        class="w-12 h-11 flex items-center justify-center text-white hover:bg-white hover:text-black font-bold text-lg transition-colors">
+                  +
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label for="calc-desired" class="block font-display font-bold text-xs uppercase tracking-wider text-zinc-300 mb-2">
+                Cópias desejadas
+              </label>
+              <div class="inline-flex items-stretch bg-bb-surface border-2 border-white">
+                <button type="button" onclick="stepCalcField('calc-desired', -1)" aria-label="Diminuir cópias desejadas"
+                        class="w-12 h-11 flex items-center justify-center text-white hover:bg-white hover:text-black font-bold text-lg transition-colors">
+                  &minus;
+                </button>
+                <input id="calc-desired" type="number" min="0" max="500" value="1"
+                       oninput="updateHandCalculator()"
+                       class="w-20 h-11 bg-bb-elevated text-center font-display font-bold text-base text-white border-x-2 border-white focus:outline-none" />
+                <button type="button" onclick="stepCalcField('calc-desired', 1)" aria-label="Aumentar cópias desejadas"
+                        class="w-12 h-11 flex items-center justify-center text-white hover:bg-white hover:text-black font-bold text-lg transition-colors">
+                  +
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Barras de Resultado -->
+          <div class="lg:col-span-7 space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-12 items-center gap-2 sm:gap-4">
+              <span id="calc-label-less" class="sm:col-span-4 font-display font-bold text-xs sm:text-sm uppercase tracking-wider text-zinc-300 sm:text-right">
+                Menos que 1
+              </span>
+              <div class="sm:col-span-8">
+                <div class="relative h-10 bg-bb-surface border-2 border-white overflow-hidden">
+                  <div id="calc-bar-less" class="h-full bg-white transition-all duration-300" style="width: 81.2%;"></div>
+                  <span id="calc-val-less"
+                        class="absolute inset-y-0 left-3 flex items-center font-display font-bold text-sm text-white mix-blend-difference">
+                    81,2%
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-12 items-center gap-2 sm:gap-4">
+              <span id="calc-label-exact" class="sm:col-span-4 font-display font-bold text-xs sm:text-sm uppercase tracking-wider text-zinc-300 sm:text-right">
+                Exatamente 1
+              </span>
+              <div class="sm:col-span-8">
+                <div class="relative h-10 bg-bb-surface border-2 border-white overflow-hidden">
+                  <div id="calc-bar-exact" class="h-full bg-white transition-all duration-300" style="width: 17.8%;"></div>
+                  <span id="calc-val-exact"
+                        class="absolute inset-y-0 left-3 flex items-center font-display font-bold text-sm text-white mix-blend-difference">
+                    17,8%
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-12 items-center gap-2 sm:gap-4">
+              <span id="calc-label-more" class="sm:col-span-4 font-display font-bold text-xs sm:text-sm uppercase tracking-wider text-white sm:text-right">
+                1 ou mais
+              </span>
+              <div class="sm:col-span-8">
+                <div class="relative h-10 bg-bb-surface border-2 border-white overflow-hidden">
+                  <div id="calc-bar-more" class="h-full bg-white transition-all duration-300" style="width: 18.8%;"></div>
+                  <span id="calc-val-more"
+                        class="absolute inset-y-0 left-3 flex items-center font-display font-bold text-sm text-white mix-blend-difference">
+                    18,8%
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 pt-1">
+              <div class="hidden sm:block sm:col-span-4"></div>
+              <div class="sm:col-span-8 flex items-center justify-between text-xs font-display font-bold text-zinc-400">
+                <span>0%</span>
+                <span>50%</span>
+                <span>100%</span>
+              </div>
+            </div>
+
+            <div class="p-4 bg-bb-surface border border-zinc-800 text-xs sm:text-sm text-zinc-300 leading-relaxed">
+              <i class="fa-solid fa-dice text-white mr-1.5"></i>
+              <span id="calc-summary-text">
+                Em um deck de 60 cartas com 3 cópias, você tem 18,8% de chance de comprar 1 ou mais cópias em uma mão de 4 cartas.
+              </span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
   <!-- SEÇÃO: INTEGRAÇÃO COM O YOUTUBE DO TIME                               -->
   <!-- ===================================================================== -->
-  <section id="youtube" class="py-14 sm:py-20 bg-bb-surface border-b-2 border-white">
+  <section id="youtube" class="py-14 sm:py-20 bg-bb-black border-b-2 border-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-8">
+        <span class="font-display font-bold text-xs uppercase tracking-[0.2em] text-zinc-400">Conteúdo Audiovisual</span>
+        <h2 class="font-brush text-2xl sm:text-4xl text-white mt-1 bb-text-skew">CANAL BORDAS BRANCAS</h2>
+        <p class="text-zinc-400 text-sm mt-1">Deck techs comentados, vlogs de campeonatos, partidas narradas e papo reto sobre o jogo.</p>
+      </div>
+
+      <div class="bg-bb-surface bb-frame p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-4 text-center sm:text-left">
+          <div class="w-12 h-12 bg-black border-2 border-white flex items-center justify-center text-bb-red shrink-0 mx-auto sm:mx-0">
+            <i class="fa-brands fa-youtube text-2xl"></i>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-white text-base sm:text-lg uppercase">Acompanhe o Time no YouTube</h3>
+            <p class="text-zinc-400 text-xs sm:text-sm">Inscreva-se para fortalecer a cena brasileira de Flesh and Blood e não perder os próximos vídeos.</p>
+          </div>
+        </div>
+        <a id="section-yt-btn" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer"
+           class="px-6 py-3 bg-white hover:bg-zinc-200 text-black font-display font-bold text-xs uppercase tracking-wider border-2 border-white shrink-0 transition-colors">
+          Inscrever-se Agora
         </a>
       </div>
     </div>
@@ -471,7 +672,7 @@
   <!-- ===================================================================== -->
   <!-- SEÇÃO: APOIE O TIME & LOJA PARCEIRA                                   -->
   <!-- ===================================================================== -->
-  <section id="apoiar" class="py-14 sm:py-20 bg-bb-surface border-b-2 border-white">
+  <section id="apoiar" class="py-14 sm:py-20 bg-bb-black border-b-2 border-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl mb-10">
         <span class="inline-block px-3 py-1 bg-white text-black font-display font-bold text-xs uppercase tracking-widest mb-3">
@@ -484,7 +685,7 @@
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-10">
-        <div class="bg-bb-black bb-frame p-6 sm:p-8 flex flex-col justify-between space-y-5">
+        <div class="bg-bb-surface bb-frame p-6 sm:p-8 flex flex-col justify-between space-y-5">
           <div class="space-y-3">
             <div class="flex items-center justify-between">
               <span class="px-2.5 py-1 bg-white text-black font-display font-bold text-xs uppercase tracking-wider">
@@ -499,7 +700,7 @@
           </div>
 
           <div class="space-y-3 pt-2">
-            <div class="p-3.5 bg-bb-surface border-2 border-zinc-700">
+            <div class="p-3.5 bg-bb-black border-2 border-zinc-700">
               <span class="block text-[10px] font-display font-bold uppercase tracking-wider text-zinc-400 mb-1">
                 Chave Pix (<span id="pix-receiver-label">Time Bordas Brancas FaB</span>)
               </span>
@@ -514,7 +715,7 @@
           </div>
         </div>
 
-        <div class="bg-bb-black bb-frame p-6 sm:p-8 flex flex-col justify-between space-y-5">
+        <div class="bg-bb-surface bb-frame p-6 sm:p-8 flex flex-col justify-between space-y-5">
           <div class="space-y-3">
             <div class="flex items-center justify-between">
               <span class="px-2.5 py-1 bg-black border border-white text-white font-display font-bold text-xs uppercase tracking-wider">
@@ -541,7 +742,7 @@
       <div id="partner-tier-container"></div>
 
       <!-- Bloco de Transparência -->
-      <div class="mt-10 bg-bb-black border-2 border-zinc-800 p-6 sm:p-8">
+      <div class="mt-10 bg-bb-surface border-2 border-zinc-800 p-6 sm:p-8">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-4 border-b border-zinc-800">
           <div>
             <h3 class="font-display font-bold text-base sm:text-lg text-white uppercase">Transparência: Para Onde Vai Cada Apoio</h3>
@@ -553,11 +754,11 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 text-xs">
-          <div class="p-4 bg-bb-surface border border-zinc-800 space-y-1.5">
+          <div class="p-4 bg-bb-black border border-zinc-800 space-y-1.5">
             <span class="font-display font-bold text-white text-sm block">Produção YouTube</span>
             <p class="text-zinc-400 leading-relaxed">Câmeras, microfones, iluminação e edição das partidas comentadas e deck techs.</p>
           </div>
-          <div class="p-4 bg-bb-surface border border-zinc-800 space-y-1.5">
+          <div class="p-4 bg-bb-black border border-zinc-800 space-y-1.5">
             <span class="font-display font-bold text-white text-sm block">Premiações & Sorteios</span>
             <p class="text-zinc-400 leading-relaxed">Playmats personalizados, tokens e premiações para ligas e sorteios da comunidade.</p>
           </div>
@@ -585,104 +786,144 @@
 
         <div class="flex items-center gap-4">
           <a id="footer-yt-link" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube"
-             class="w-9 h-9 bg-black border-2 border-white flex items-center justify-center text-white hover:bg-white hover:text-black transition-colors">
+             class="w-10 h-10 bg-bb-surface border border-zinc-700 hover:border-white flex items-center justify-center text-zinc-300 hover:text-white transition-colors">
             <i class="fa-brands fa-youtube"></i>
           </a>
           <a id="footer-discord-link" href="https://discord.com" target="_blank" rel="noopener noreferrer" aria-label="Discord"
-             class="w-9 h-9 bg-black border-2 border-white flex items-center justify-center text-white hover:bg-white hover:text-black transition-colors">
+             class="w-10 h-10 bg-bb-surface border border-zinc-700 hover:border-white flex items-center justify-center text-zinc-300 hover:text-white transition-colors">
             <i class="fa-brands fa-discord"></i>
           </a>
           <a id="footer-insta-link" href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
-             class="w-9 h-9 bg-black border-2 border-white flex items-center justify-center text-white hover:bg-white hover:text-black transition-colors">
+             class="w-10 h-10 bg-bb-surface border border-zinc-700 hover:border-white flex items-center justify-center text-zinc-300 hover:text-white transition-colors">
             <i class="fa-brands fa-instagram"></i>
           </a>
         </div>
       </div>
 
-      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500">
-        <p>© <span id="year">2026</span> Bordas Brancas. Conteúdo criado pela comunidade brasileira de Flesh and Blood.</p>
-        <p>Flesh and Blood™ é marca registrada da Legend Story Studios.</p>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+        <p>© <span id="year">2026</span> BORDAS BRANCAS. Todos os direitos reservados.</p>
+        <p class="text-center sm:text-right">
+          Flesh and Blood™ é marca registrada da Legend Story Studios. Site não oficial de fã/equipe.
+        </p>
       </div>
     </div>
   </footer>
 
-  <!-- ===================================================================== -->
-  <!-- MODAIS                                                                -->
-  <!-- ===================================================================== -->
   <!-- Toast Feedback -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-3 px-4 py-3 bg-white text-black border-2 border-black shadow-white-hard text-xs sm:text-sm font-display font-bold uppercase">
-    <i class="fa-solid fa-check"></i>
+    <i class="fa-solid fa-circle-check text-black"></i>
     <span id="toast-message">Ação concluída!</span>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- JAVASCRIPT                                                            -->
+  <!-- SCRIPTS DA APLICAÇÃO                                                  -->
   <!-- ===================================================================== -->
   <script>
+    function escapeHtml(str) {
+      if (typeof str !== 'string') return '';
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function sanitizeUrl(url) {
+      if (!url || typeof url !== 'string') return '';
+      const trimmed = url.trim();
+      if (/^(https?:\/\/|\/|\.\/|\.\.\/)/i.test(trimmed)) {
+        return trimmed;
+      }
+      return '';
+    }
+
+    function getInitials(name) {
+      if (!name || typeof name !== 'string') return 'BB';
+      const parts = name.trim().split(/\s+/);
+      return parts.length === 1
+        ? parts[0].slice(0, 2).toUpperCase()
+        : (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-message');
+      if (!toast || !msgEl) return;
+      msgEl.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window.__bbToastTimeout);
+      window.__bbToastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3200);
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
-      ['header-yt-btn', 'section-yt-btn', 'sidebar-yt-btn', 'footer-yt-link'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el && TEAM_CONFIG.youtubeChannelUrl) el.href = TEAM_CONFIG.youtubeChannelUrl;
-      });
-      ['sidebar-discord-btn', 'footer-discord-link'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el && TEAM_CONFIG.discordInviteUrl) el.href = TEAM_CONFIG.discordInviteUrl;
-      });
-      ['sidebar-insta-btn', 'footer-insta-link'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el && TEAM_CONFIG.instagramUrl) el.href = TEAM_CONFIG.instagramUrl;
-      });
-
-      const communityFormBtn = document.getElementById('community-form-btn');
-      if (communityFormBtn && TEAM_CONFIG.communityFormUrl) {
-        communityFormBtn.href = TEAM_CONFIG.communityFormUrl;
-      }
-
-      if (TEAM_CONFIG.support) {
-        const pixInput = document.getElementById('pix-key-field');
-        const pixReceiver = document.getElementById('pix-receiver-label');
-        const livepixBtn = document.getElementById('livepix-support-btn');
-        if (pixInput) pixInput.value = TEAM_CONFIG.support.pixKey;
-        if (pixReceiver) pixReceiver.textContent = TEAM_CONFIG.support.pixReceiverName;
-        if (livepixBtn) livepixBtn.href = TEAM_CONFIG.support.livepixUrl;
-      }
-
-      const heroTitleEl = document.getElementById('hero-video-title');
-      if (heroTitleEl && TEAM_CONFIG.youtubeFeaturedTitle) {
-        heroTitleEl.textContent = TEAM_CONFIG.youtubeFeaturedTitle;
-      }
-
-      setupHeroYoutubeLink(TEAM_CONFIG.youtubeFeaturedVideoId, TEAM_CONFIG.youtubeFeaturedThumb);
-
+      applyTeamConfig();
       renderRoster();
       renderEvents();
       renderPartnerTier();
       setupEventListeners();
+      updateHandCalculator();
 
       const yearEl = document.getElementById('year');
       if (yearEl) yearEl.textContent = new Date().getFullYear();
     });
 
-    function setupHeroYoutubeLink(videoId, customThumb) {
-      const linkEl = document.getElementById('hero-yt-link');
-      const thumbEl = document.getElementById('hero-thumb');
+    function applyTeamConfig() {
+      const ytUrl = sanitizeUrl(TEAM_CONFIG.youtubeChannelUrl) || 'https://www.youtube.com';
+      const igUrl = sanitizeUrl(TEAM_CONFIG.instagramUrl) || 'https://www.instagram.com';
+      const dcUrl = sanitizeUrl(TEAM_CONFIG.discordInviteUrl) || 'https://discord.com';
+      const formUrl = sanitizeUrl(TEAM_CONFIG.communityFormUrl) || 'https://forms.gle';
+      const livepixUrl = sanitizeUrl(TEAM_CONFIG.support?.livepixUrl) || 'https://livepix.gg';
+      const pixKey = TEAM_CONFIG.support?.pixKey || TEAM_CONFIG.contactEmail || '';
+      const pixReceiver = TEAM_CONFIG.support?.pixReceiverName || TEAM_CONFIG.teamName;
 
-      if (linkEl && videoId) {
-        linkEl.href = `https://www.youtube.com/watch?v=${encodeURIComponent(videoId.trim())}`;
-      }
+      const setHref = (id, url) => {
+        const el = document.getElementById(id);
+        if (el) el.href = url;
+      };
 
-      if (thumbEl) {
-        const cleanId = videoId ? encodeURIComponent(videoId.trim()) : "";
-        const fallbackThumb = cleanId
-          ? `https://img.youtube.com/vi/${cleanId}/hqdefault.jpg`
-          : "https://placehold.co/1280x720/050505/FFFFFF?text=BORDAS+BRANCAS+%E2%80%A2+ULTIMO+VIDEO";
+      setHref('header-yt-btn', ytUrl);
+      setHref('section-yt-btn', ytUrl);
+      setHref('sidebar-yt-btn', ytUrl);
+      setHref('footer-yt-link', ytUrl);
+      setHref('sidebar-insta-btn', igUrl);
+      setHref('footer-insta-link', igUrl);
+      setHref('sidebar-discord-btn', dcUrl);
+      setHref('footer-discord-link', dcUrl);
+      setHref('community-form-btn', formUrl);
+      setHref('livepix-support-btn', livepixUrl);
 
-        thumbEl.onerror = () => {
-          thumbEl.onerror = null;
-          thumbEl.src = fallbackThumb;
+      const pixField = document.getElementById('pix-key-field');
+      if (pixField) pixField.value = pixKey;
+
+      const pixReceiverLabel = document.getElementById('pix-receiver-label');
+      if (pixReceiverLabel) pixReceiverLabel.textContent = pixReceiver;
+
+      const videoId = (TEAM_CONFIG.youtubeFeaturedVideoId || '').trim();
+      const customThumb = sanitizeUrl(TEAM_CONFIG.youtubeFeaturedThumb);
+      const thumbUrl = customThumb || (videoId ? `https://img.youtube.com/vi/${encodeURIComponent(videoId)}/hqdefault.jpg` : '');
+      const watchUrl = videoId ? `https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}` : ytUrl;
+      const videoTitle = TEAM_CONFIG.youtubeFeaturedTitle || 'Gameplay & Conteúdo — Bordas Brancas';
+
+      const heroLink = document.getElementById('hero-yt-link');
+      const heroThumb = document.getElementById('hero-thumb');
+      const heroTitle = document.getElementById('hero-video-title');
+
+      if (heroLink) heroLink.href = watchUrl;
+      if (heroTitle) heroTitle.textContent = videoTitle;
+      if (heroThumb && thumbUrl) {
+        heroThumb.src = thumbUrl;
+        heroThumb.alt = videoTitle;
+        heroThumb.onerror = () => {
+          if (videoId) {
+            heroThumb.onerror = null;
+            heroThumb.src = `https://img.youtube.com/vi/${encodeURIComponent(videoId)}/hqdefault.jpg`;
+          }
         };
-
-        thumbEl.src = customThumb && customThumb.trim() !== "" ? customThumb.trim() : fallbackThumb;
       }
     }
 
@@ -701,41 +942,51 @@
       const grid = document.getElementById('roster-grid');
       if (!grid || !Array.isArray(TEAM_CONFIG.roster)) return;
 
-      grid.innerHTML = TEAM_CONFIG.roster.map((member, index) => {
-        const initials = (member.name || 'BB').substring(0, 2).toUpperCase();
-        const safeName = escapeHtml(member.name || `Jogador ${index + 1}`);
-        const safeHero = escapeHtml(member.favoriteHero || '—');
-        const safeStyle = escapeHtml(member.playstyle || '—');
-        const photoSrc = member.photo ? escapeHtml(member.photo.trim()) : '';
+      grid.innerHTML = TEAM_CONFIG.roster.map((player, idx) => {
+        const numberTag = `#${String(idx + 1).padStart(2, '0')}`;
+        const safeName = escapeHtml(player.name || `Jogador ${idx + 1}`);
+        const safeHero = escapeHtml(player.favoriteHero || 'A definir');
+        const safeStyle = escapeHtml(player.playstyle || 'Competitivo');
+        const safePhoto = sanitizeUrl(player.photo);
+        const initials = getInitials(player.name || `P${idx + 1}`);
 
         return `
-          <div class="bg-bb-black bb-frame p-5 space-y-4">
+          <article class="bg-bb-black bb-frame p-5 flex flex-col justify-between space-y-4">
             <div class="flex items-center gap-3.5">
-              <div class="relative w-14 h-14 bg-bb-surface border-2 border-white overflow-hidden shrink-0 flex items-center justify-center">
-                <span class="font-brush text-base text-white">${initials}</span>
-                ${photoSrc ? `
-                  <img src="${photoSrc}" alt="${safeName}"
-                       class="absolute inset-0 w-full h-full object-cover"
-                       onerror="this.style.display='none'" />
-                ` : ''}
+              <div class="w-16 h-16 shrink-0 bg-bb-elevated border-2 border-white flex items-center justify-center overflow-hidden">
+                ${safePhoto ? `
+                  <img src="${safePhoto}"
+                       alt="${safeName}"
+                       loading="lazy"
+                       class="w-full h-full object-cover"
+                       onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                  <div class="hidden w-full h-full items-center justify-center bg-bb-elevated text-white">
+                    <span class="font-brush text-lg text-white">${escapeHtml(initials)}</span>
+                  </div>
+                ` : `
+                  <div class="w-full h-full items-center justify-center bg-bb-elevated text-white flex">
+                    <span class="font-brush text-lg text-white">${escapeHtml(initials)}</span>
+                  </div>
+                `}
               </div>
+
               <div class="min-w-0">
-                <span class="text-[10px] font-display font-bold uppercase tracking-widest text-zinc-500 block">#${String(index + 1).padStart(2, '0')}</span>
-                <h3 class="font-display font-bold text-base text-white uppercase truncate">${safeName}</h3>
+                <span class="font-display font-bold text-xs tracking-wider text-zinc-400 block">${numberTag}</span>
+                <h3 class="font-display font-bold text-base text-white uppercase tracking-wide leading-tight mt-0.5">${safeName}</h3>
               </div>
             </div>
 
-            <div class="pt-3 border-t border-zinc-800 space-y-2 text-xs">
+            <div class="pt-3.5 border-t border-zinc-800 space-y-2.5 text-xs">
               <div>
-                <span class="text-[10px] font-display font-bold uppercase tracking-wider text-zinc-500 block">Herói Favorito</span>
-                <span class="text-white font-semibold">${safeHero}</span>
+                <span class="block font-display font-bold text-[10px] uppercase tracking-wider text-zinc-400">Herói Favorito</span>
+                <span class="font-display font-bold text-sm text-white block mt-0.5">${safeHero}</span>
               </div>
               <div>
-                <span class="text-[10px] font-display font-bold uppercase tracking-wider text-zinc-500 block">Estilo de Jogo</span>
-                <span class="text-zinc-300">${safeStyle}</span>
+                <span class="block font-display font-bold text-[10px] uppercase tracking-wider text-zinc-400">Estilo de Jogo</span>
+                <span class="text-zinc-200 block mt-0.5">${safeStyle}</span>
               </div>
             </div>
-          </div>
+          </article>
         `;
       }).join('');
     }
@@ -744,37 +995,50 @@
       const grid = document.getElementById('events-grid');
       if (!grid || !Array.isArray(TEAM_CONFIG.events)) return;
 
-      grid.innerHTML = TEAM_CONFIG.events.slice(0, 4).map((ev) => {
-        const safeDate = escapeHtml(ev.date || 'A DEFINIR');
+      const upcomingEvents = TEAM_CONFIG.events.slice(0, 4);
+
+      if (upcomingEvents.length === 0) {
+        grid.innerHTML = `
+          <div class="md:col-span-2 bg-bb-surface bb-frame p-6 text-center text-zinc-400 text-sm">
+            Nenhum torneio cadastrado no momento. Edite <code class="text-white">TEAM_CONFIG.events</code> para adicionar os próximos eventos.
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = upcomingEvents.map((ev, idx) => {
+        const safeDate = escapeHtml(ev.date || 'EM BREVE');
         const safeYear = escapeHtml(ev.year || '');
-        const safeName = escapeHtml(ev.name || 'Torneio de Flesh and Blood');
+        const safeName = escapeHtml(ev.name || `Torneio ${idx + 1}`);
         const safeFormat = escapeHtml(ev.format || 'Classic Constructed');
-        const safeLocation = escapeHtml(ev.location || 'Brasil');
-        const safeStatus = escapeHtml(ev.status || 'Confirmado');
-        const safeUrl = ev.url ? escapeHtml(ev.url.trim()) : '';
+        const safeLocation = escapeHtml(ev.location || 'A definir');
+        const safeStatus = escapeHtml(ev.status || 'Agendado');
+        const safeUrl = sanitizeUrl(ev.url);
 
         return `
-          <div class="bg-bb-surface bb-frame p-5 sm:p-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-5">
+          <article class="bg-bb-surface bb-frame p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
             <div class="flex items-start sm:items-center gap-4">
-              <div class="w-20 h-20 bg-black border-2 border-white flex flex-col items-center justify-center text-center shrink-0 p-2 shadow-white-hard-sm">
-                <span class="font-brush text-white text-sm sm:text-base leading-tight">${safeDate}</span>
-                ${safeYear ? `<span class="text-[10px] font-display font-bold uppercase tracking-widest text-zinc-400 mt-0.5">${safeYear}</span>` : ''}
+              <div class="w-20 sm:w-24 bg-bb-black border-2 border-white p-2.5 text-center shrink-0">
+                <span class="block font-display font-bold text-sm sm:text-base text-white uppercase leading-tight">${safeDate}</span>
+                ${safeYear ? `<span class="block text-[11px] font-display uppercase tracking-wider text-zinc-400 mt-0.5">${safeYear}</span>` : ''}
               </div>
 
               <div class="space-y-1.5 min-w-0">
                 <div class="flex flex-wrap items-center gap-2">
                   <span class="px-2 py-0.5 bg-white text-black font-display font-bold text-[10px] uppercase tracking-wider">
-                    ${safeStatus}
-                  </span>
-                  <span class="text-xs font-display font-bold uppercase tracking-wider text-zinc-400">
                     ${safeFormat}
                   </span>
+                  <span class="text-[11px] font-display uppercase tracking-wider text-zinc-400">
+                    • ${safeStatus}
+                  </span>
                 </div>
+
                 <h3 class="font-display font-bold text-base sm:text-lg text-white uppercase leading-snug">
                   ${safeName}
                 </h3>
+
                 <p class="text-xs text-zinc-400 flex items-center gap-1.5">
-                  <i class="fa-solid fa-location-dot text-white"></i>
+                  <i class="fa-solid fa-location-dot text-zinc-300"></i>
                   <span>${safeLocation}</span>
                 </p>
               </div>
@@ -787,93 +1051,200 @@
                 <i class="fa-solid fa-arrow-up-right-from-square"></i>
               </a>
             ` : ''}
-          </div>
+          </article>
         `;
       }).join('');
     }
 
     function renderPartnerTier() {
       const container = document.getElementById('partner-tier-container');
-      if (!container || !TEAM_CONFIG.support || !TEAM_CONFIG.support.partnerTier) return;
+      const partner = TEAM_CONFIG.support?.partnerTier;
+      if (!container || !partner) return;
 
-      const partner = TEAM_CONFIG.support.partnerTier;
-      const contactUrl = TEAM_CONFIG.support.partnerContactUrl || TEAM_CONFIG.instagramUrl || '#apoiar';
+      const contactUrl = sanitizeUrl(TEAM_CONFIG.support?.partnerContactUrl) || 'https://forms.gle';
+      const perks = Array.isArray(partner.perks) ? partner.perks : [];
 
       container.innerHTML = `
-        <div class="bg-bb-black bb-frame p-6 sm:p-8">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div class="lg:col-span-8 space-y-4">
-              <div class="inline-flex items-center gap-2 px-2.5 py-1 bg-white text-black font-display font-bold text-[10px] uppercase tracking-wider">
-                <i class="fa-solid fa-handshake"></i> ${escapeHtml(partner.badge)}
+        <div class="bg-bb-surface bb-frame p-6 sm:p-8">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-zinc-800">
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span class="px-2.5 py-0.5 bg-white text-black font-display font-bold text-[10px] uppercase tracking-wider">
+                  ${escapeHtml(partner.badge || 'Parceiro Oficial')}
+                </span>
+                <span class="text-xs font-display uppercase tracking-wider text-zinc-400">
+                  ${escapeHtml(partner.subtitle || '')}
+                </span>
               </div>
-              <div>
-                <h3 class="font-display font-bold text-xl sm:text-2xl text-white uppercase">${escapeHtml(partner.name)}</h3>
-                <p class="text-xs sm:text-sm text-zinc-400 mt-1">${escapeHtml(partner.subtitle)} — Quer vincular sua loja de TCG ou marca ao elenco Bordas Brancas?</p>
-              </div>
-              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs sm:text-sm text-zinc-300">
-                ${partner.perks.map(perk => `
-                  <li class="flex items-start gap-2.5">
-                    <i class="fa-solid fa-check text-white mt-1 shrink-0"></i>
-                    <span>${escapeHtml(perk)}</span>
-                  </li>
-                `).join('')}
-              </ul>
+              <h3 class="font-display font-bold text-xl sm:text-2xl text-white uppercase">
+                ${escapeHtml(partner.name || 'Loja Parceira')}
+              </h3>
             </div>
 
-            <div class="lg:col-span-4 bg-bb-surface border-2 border-zinc-700 p-5 sm:p-6 flex flex-col justify-between space-y-4">
-              <div>
-                <span class="text-[11px] font-display font-bold uppercase tracking-wider text-zinc-400 block">Propostas & Eventos</span>
-                <p class="font-brush text-2xl text-white mt-1 bb-text-skew">Sob Consulta</p>
-                <p class="text-xs text-zinc-400 mt-2 leading-relaxed">
-                  Entre em contato direto com os capitães do time para alinhar formatos de divulgação e presença em torneios.
-                </p>
-              </div>
-              <a href="${escapeHtml(contactUrl)}" target="_blank" rel="noopener noreferrer"
-                 class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 bg-white hover:bg-zinc-200 text-black border-2 border-white shadow-white-hard-sm font-display font-bold text-xs uppercase tracking-wider transition-colors">
-                <span>${escapeHtml(partner.ctaText)}</span>
-                <i class="fa-solid fa-arrow-up-right-from-square"></i>
-              </a>
-            </div>
+            <a href="${contactUrl}" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-white hover:bg-zinc-200 text-black font-display font-bold text-xs uppercase tracking-wider border-2 border-white shadow-white-hard-sm transition-colors shrink-0">
+              <i class="fa-solid fa-handshake"></i>
+              <span>${escapeHtml(partner.ctaText || 'Falar com o Time')}</span>
+            </a>
           </div>
+
+          <ul class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-6 text-xs sm:text-sm text-zinc-300">
+            ${perks.map(perk => `
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-check text-white mt-1 shrink-0"></i>
+                <span>${escapeHtml(perk)}</span>
+              </li>
+            `).join('')}
+          </ul>
         </div>
       `;
     }
 
     function copyPixKey() {
-      const pixInput = document.getElementById('pix-key-field');
+      const input = document.getElementById('pix-key-field');
       const btnText = document.getElementById('copy-pix-text');
-      if (!pixInput) return;
+      const key = input ? input.value : (TEAM_CONFIG.support?.pixKey || TEAM_CONFIG.contactEmail || '');
 
-      pixInput.select();
-      pixInput.setSelectionRange(0, 99999);
-      try {
-        document.execCommand('copy');
-        if (btnText) btnText.textContent = 'Chave Copiada!';
-        showToast('Chave Pix copiada para a área de transferência!');
-        setTimeout(() => {
-          if (btnText) btnText.textContent = 'Copiar Chave Pix';
-        }, 2800);
-      } catch (err) {
-        showToast('Selecione e copie a chave Pix acima.');
+      if (!key) {
+        showToast('Chave Pix não configurada.');
+        return;
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(key).then(() => {
+          showToast('Chave Pix copiada!');
+        }).catch(() => {
+          fallbackCopy(key);
+        });
+      } else {
+        fallbackCopy(key);
+      }
+
+      if (btnText) {
+        const prev = btnText.textContent;
+        btnText.textContent = 'Chave Copiada!';
+        setTimeout(() => { btnText.textContent = prev; }, 2200);
       }
     }
 
-    function showToast(message) {
-      const toast = document.getElementById('toast');
-      if (!toast) return;
-      document.getElementById('toast-message').textContent = message;
-      toast.classList.remove('hidden');
-      toast.classList.add('flex');
-      setTimeout(() => {
-        toast.classList.add('hidden');
-        toast.classList.remove('flex');
-      }, 3200);
+    function fallbackCopy(text) {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      temp.setAttribute('readonly', '');
+      temp.style.position = 'absolute';
+      temp.style.left = '-9999px';
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast('Chave Pix copiada!');
+      } catch (e) {
+        showToast('Não foi possível copiar automaticamente.');
+      }
+      document.body.removeChild(temp);
     }
 
-    function escapeHtml(str) {
-      const div = document.createElement('div');
-      div.textContent = String(str ?? '');
-      return div.innerHTML;
+    // =====================================================================
+    // CALCULADORA HIPERGEOMÉTRICA DE PROBABILIDADE NA MÃO
+    // =====================================================================
+    function logCombinations(n, k) {
+      if (k < 0 || k > n) return -Infinity;
+      if (k === 0 || k === n) return 0;
+      if (k > n / 2) k = n - k;
+      let res = 0;
+      for (let i = 1; i <= k; i++) {
+        res += Math.log(n - i + 1) - Math.log(i);
+      }
+      return res;
+    }
+
+    function hypergeometricPMF(N, K, n, k) {
+      if (k < 0 || k > K || k > n || (n - k) > (N - K)) return 0;
+      const logProb = logCombinations(K, k) + logCombinations(N - K, n - k) - logCombinations(N, n);
+      return Math.exp(logProb);
+    }
+
+    function formatPctBR(value) {
+      const clamped = Math.max(0, Math.min(100, value * 100));
+      return clamped.toFixed(2).replace('.', ',') + '%';
+    }
+
+    function stepCalcField(inputId, delta) {
+      const input = document.getElementById(inputId);
+      if (!input) return;
+      const min = parseInt(input.min || '0', 10);
+      const max = parseInt(input.max || '500', 10);
+      const current = parseInt(input.value || '0', 10);
+      const next = Math.max(min, Math.min(max, (isNaN(current) ? 0 : current) + delta));
+      input.value = next;
+      updateHandCalculator();
+    }
+
+    function applyCalcPreset(deckSize, copies, handSize, desired) {
+      const deckEl = document.getElementById('calc-deck-size');
+      const copiesEl = document.getElementById('calc-copies');
+      const handEl = document.getElementById('calc-hand-size');
+      const desiredEl = document.getElementById('calc-desired');
+      if (deckEl) deckEl.value = deckSize;
+      if (copiesEl) copiesEl.value = copies;
+      if (handEl) handEl.value = handSize;
+      if (desiredEl) desiredEl.value = desired;
+      updateHandCalculator();
+    }
+
+    function updateHandCalculator() {
+      const deckEl = document.getElementById('calc-deck-size');
+      const copiesEl = document.getElementById('calc-copies');
+      const handEl = document.getElementById('calc-hand-size');
+      const desiredEl = document.getElementById('calc-desired');
+      if (!deckEl || !copiesEl || !handEl || !desiredEl) return;
+
+      let N = Math.max(1, Math.min(500, parseInt(deckEl.value, 10) || 1));
+      let K = Math.max(0, Math.min(N, parseInt(copiesEl.value, 10) || 0));
+      let n = Math.max(1, Math.min(N, parseInt(handEl.value, 10) || 1));
+      let x = Math.max(0, Math.min(n, parseInt(desiredEl.value, 10) || 0));
+
+      deckEl.value = N;
+      copiesEl.value = K;
+      handEl.value = n;
+      desiredEl.value = x;
+
+      let probLess = 0;
+      for (let k = 0; k < x; k++) {
+        probLess += hypergeometricPMF(N, K, n, k);
+      }
+      const probExact = hypergeometricPMF(N, K, n, x);
+      let probMore = 0;
+      for (let k = x; k <= Math.min(K, n); k++) {
+        probMore += hypergeometricPMF(N, K, n, k);
+      }
+
+      const labelLess = document.getElementById('calc-label-less');
+      const labelExact = document.getElementById('calc-label-exact');
+      const labelMore = document.getElementById('calc-label-more');
+      if (labelLess) labelLess.textContent = `Menos que ${x}`;
+      if (labelExact) labelExact.textContent = `Exatamente ${x}`;
+      if (labelMore) labelMore.textContent = `${x} ou mais`;
+
+      const barLess = document.getElementById('calc-bar-less');
+      const barExact = document.getElementById('calc-bar-exact');
+      const barMore = document.getElementById('calc-bar-more');
+      const valLess = document.getElementById('calc-val-less');
+      const valExact = document.getElementById('calc-val-exact');
+      const valMore = document.getElementById('calc-val-more');
+
+      if (barLess) barLess.style.width = `${Math.max(0, Math.min(100, probLess * 100))}%`;
+      if (barExact) barExact.style.width = `${Math.max(0, Math.min(100, probExact * 100))}%`;
+      if (barMore) barMore.style.width = `${Math.max(0, Math.min(100, probMore * 100))}%`;
+
+      if (valLess) valLess.textContent = formatPctBR(probLess);
+      if (valExact) valExact.textContent = formatPctBR(probExact);
+      if (valMore) valMore.textContent = formatPctBR(probMore);
+
+      const summaryEl = document.getElementById('calc-summary-text');
+      if (summaryEl) {
+        summaryEl.textContent = `Em um deck de ${N} cartas com ${K} cópia(s), você tem ${formatPctBR(probMore)} de chance de comprar ${x} ou mais cópia(s) em uma mão de ${n} carta(s).`;
+      }
     }
   </script>
 </body>
